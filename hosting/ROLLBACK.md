@@ -17,3 +17,8 @@
 + `components/legacy/*`; переключатель — `components/ui/VersionSwitch.vue`.
 Поменять местами главные: переименовать `pages/index.vue` ↔ `pages/old-2025.vue`
 и поправить ссылки в `VersionSwitch.vue` (и `route.path` в `components/layout/Header.vue`).
+
+## 2026-12-03 — режим правок /review
+- До выкладки на сайте был release-by `d276825f` (тег `site-live-before-1203`).
+- Новый релиз `5851911d` (тег `site-1203-review`).
+- Откат: в cPanel развернуть release-by на `site-live-before-1203` (как выше). Правки клиента лежат вне сайта в ~/esp-content/review и при откате не теряются.
