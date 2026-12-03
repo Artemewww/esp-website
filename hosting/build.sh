@@ -25,7 +25,9 @@ rm -rf deploy/admin
 
 cp hosting/.htaccess deploy/.htaccess
 mkdir -p deploy/api
-cp hosting/api/index.php hosting/api/lead.php hosting/api/.user.ini deploy/api/
+cp hosting/api/index.php hosting/api/lead.php hosting/api/review.php hosting/api/.user.ini deploy/api/
+# Материалы встречи (презентация, письмо) — отдаются только после входа.
+cp -R hosting/review deploy/api/_review
 node hosting/export-content.mjs deploy/api/_data
 
 rm -rf .output

@@ -41,6 +41,9 @@ ErrorDocument 404 /404.html
   # Админка и контент: PHP повторяет ручки Nitro (hosting/api/index.php).
   RewriteRule ^api/(site-content|admin)/(.*)$ api/index.php?route=$1/$2 [QSA,L]
 
+  # Правки для встреч с заказчиком, под паролем (hosting/api/review.php).
+  RewriteRule ^api/review(?:/(.*))?$ api/review.php?route=$1 [QSA,L]
+
   # Заявки с форм сайта (hosting/api/lead.php).
   RewriteRule ^api/lead/?$ api/lead.php [L]
 
@@ -54,4 +57,11 @@ ErrorDocument 404 /404.html
 # Описание разделов админки читает только PHP.
 <IfModule mod_alias.c>
   RedirectMatch 404 ^/api/_data/
+  # Материалы встречи отдаёт только review.php после входа.
+  RedirectMatch 404 ^/api/_review/
+</IfModule>
+
+# Пока сайт на проверке — не индексировать
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
