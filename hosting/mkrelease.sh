@@ -24,7 +24,7 @@ EXTRA=(
   public/images/projects/*/build/*.webp
   public/images/projects/*/foto/*.webp
   public/videos/loop/DJI_0715.mp4
-  public/videos/work/{flotation-units,stage-mechanical-filtration,stage-physiochemical-methods}{.mp4,.jpg,-m.jpg}
+  public/videos/work/*.mp4 public/videos/work/*.jpg
   public/images/developer/*.webp
 )
 for p in $EXTRA; do [ -f "$p" ] || continue; h=$(git hash-object -w "$p"); git update-index --add --cacheinfo 100644,$h,"$p"; done
