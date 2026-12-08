@@ -25,7 +25,7 @@
         <h2>6. Изменения условий</h2>
         <p>ESP оставляет за собой право изменять настоящие условия использования в любое время без предварительного уведомления.</p>
 
-        <p class="lg-note">Редакция от 2026 года. По всем вопросам обращайтесь: <a href="mailto:info@ecoservisproekt.com" class="lg-link">info@ecoservisproekt.com</a></p>
+        <p class="lg-note">Редакция от 2026 года. По всем вопросам обращайтесь: <a href="mailto:ecoservisproekt@mail.ru" class="lg-link">ecoservisproekt@mail.ru</a></p>
 
       </div>
     </section>

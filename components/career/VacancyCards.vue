@@ -47,6 +47,17 @@
           </div>
         </div>
       </article>
+      <!-- Открытая заявка: для тех, кому не подошла ни одна вакансия -->
+      <article v-show="!opened" class="vc-card vc-card--open">
+        <div class="vc-copy">
+          <span class="vc-dept">Открытая заявка · Минск, Заславль</span>
+          <b class="vc-title">Для желающих</b>
+          <span class="vc-salary">Нет подходящей вакансии, но хочется работать в ESP? Расскажите о себе в свободной форме: наши специалисты оценят сильные стороны и пригласят на собеседование.</span>
+        </div>
+        <div class="vc-open-foot">
+          <a href="#forms" class="dj-btn">Отправить заявку</a>
+        </div>
+      </article>
     </div>
   </div>
 </template>
@@ -117,6 +128,8 @@ const apply = async (slug) => {
 .vc-dept { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #002366; }
 .vc-title { font-size: clamp(28px, 2.6vw, 36px); line-height: 1.08; font-weight: 600; letter-spacing: -0.015em; }
 .vc-salary { font-size: 17px; letter-spacing: -0.022em; color: #5E5E5E; }
+.vc-card--open { background: #F5F6F8; justify-content: space-between; }
+.vc-open-foot { padding: 0 clamp(24px, 2.4vw, 34px) clamp(26px, 2.6vw, 36px); }
 .vc-photo { position: relative; flex: 1 1 auto; min-height: 280px; overflow: hidden; }
 .vc-photo img { position: absolute; inset: clamp(12px, 1.6vw, 24px) 0 0; width: 100%; height: calc(100% - clamp(12px, 1.6vw, 24px)); object-fit: cover; object-position: 50% 0; }
 .vc-plus { position: absolute; right: 20px; bottom: 20px; width: 40px; height: 40px; border-radius: 50%; background: rgba(26, 26, 26, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }

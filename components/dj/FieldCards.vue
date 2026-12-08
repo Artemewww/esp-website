@@ -24,8 +24,9 @@ import { solutions } from '~/composables/useSiteNav'
 // обложка по slug отрасли (пусто — берётся cover из useSiteNav)
 const FIELD_COVERS = {
   vodokanaly: '/images/solutions/cover/vodokanaly.webp',
-  agrokompleksy: '/images/solutions/cover/agrokompleksy.webp',
-  'pishchevaya-promyshlennost': '/images/solutions/cover/pishchevaya-promyshlennost.webp',
+  ptitsefabriki: '/images/solutions/cover/agrokompleksy.webp',
+  myasokombinaty: '/videos/objects/vitkonprodukt-v2.jpg',
+  'molochnye-zavody': '/images/solutions/cover/pishchevaya-promyshlennost.webp',
   'chastnye-i-kommercheskie': '/images/solutions/cover/chastnye-i-kommercheskie.webp'
 }
 </script>

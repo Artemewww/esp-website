@@ -6,7 +6,7 @@
     <article class="ab-card ab-hero dj-reveal">
       <header class="ab-head">
         <span class="ab-eyebrow">Работа в ESP</span>
-        <h2 class="ab-title ab-title--xl">Проектируем, производим и&nbsp;запускаем очистные&nbsp;— одной командой.</h2>
+        <h2 class="ab-title ab-title--xl">Проектируем, производим и&nbsp;запускаем очистные&nbsp;— каждый день.</h2>
       </header>
       <div class="ab-trio">
         <figure v-for="p in trio" :key="p.src" class="ab-shot">
@@ -35,7 +35,7 @@
         <img :srcset="srcset('/images/career/apple/team.webp')" sizes="(max-width: 734px) 100vw, 50vw" src="/images/career/apple/team.webp" alt="Сотрудники ESP общаются в светлом цехе" loading="lazy" decoding="async" />
         <div class="ab-photo-copy">
           <h3 class="ab-title">Растём вместе с&nbsp;компанией.</h3>
-          <p class="ab-line">Мы создаём условия для профессионального роста сотрудников.</p>
+          <p class="ab-line">Помогаем сотрудникам профессионально расти.</p>
           <a href="#benefits" class="ab-pill">Подробнее</a>
         </div>
       </article>
@@ -76,7 +76,7 @@ const avatars = [
 ]
 
 const dark = [
-  { title: 'Где мы работаем', line: 'Офис в&nbsp;Минске, производство в&nbsp;Заславле, объекты по&nbsp;всей Беларуси.', cta: 'Контакты', href: '/contacts', img: '/images/career/apple/where.webp', alt: 'Офисное здание вечером' },
+  { title: 'Где мы работаем', line: 'Офисы в&nbsp;Минске, производство в&nbsp;Заславле, объекты по&nbsp;всей Беларуси.', cta: 'Контакты', href: '/contacts', img: '/images/career/apple/where.webp', alt: 'Офисное здание вечером' },
   { title: 'Команды и отделы', line: 'Проектирование, производство, монтаж и&nbsp;пусконаладка, офисные службы.', cta: 'Вакансии', href: '#vacancies', img: '/images/career/apple/teams.webp', alt: 'Двое сотрудников ESP обсуждают проект за столом' },
   { title: 'Производство', line: 'Собственный цех в&nbsp;Заславле: металлообработка, сварка, лазерная резка.', cta: 'Жизнь команды', href: '#life', img: '/images/career/apple/production.webp', alt: 'Сотрудник ESP собирает оборудование в цехе' },
   { title: 'Студентам и практикантам', line: 'Практика и&nbsp;распределение — по&nbsp;отдельной анкете практиканта.', cta: 'Заполнить анкету', href: '#forms', img: '/images/career/apple/students.webp', alt: 'Практиканты с наставником ESP на объекте' }

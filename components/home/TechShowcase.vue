@@ -687,13 +687,16 @@ onUnmounted(() => {
   padding: 0;
 }
 .tw-meta-item {
-  padding: 0.34rem 0.7rem;
-  border: 1px solid var(--line);
+  /* Правка 08.12: как на старой главной — кнопки с обводкой, без заливки, крупнее */
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: var(--r-pill);
-  font-size: 0.75rem;
-  letter-spacing: -0.01em;
-  color: rgba(237, 237, 237, 0.72);
-  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: transparent;
 }
 
 .tw-rail {

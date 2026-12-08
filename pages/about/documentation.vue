@@ -59,6 +59,33 @@
         </div>
       </div>
     </section>
+
+    <!-- Нормативы по проектированию и эксплуатации очистных сооружений: свободный доступ -->
+    <section class="dc-sec dc-sec--group">
+      <div class="dj-wrap">
+        <h2 class="dc-group-h">Проектирование и эксплуатация очистных сооружений</h2>
+        <p class="dc-group-lede">Основные нормативные акты, связанные с очистными сооружениями. Тексты опубликованы в свободном доступе, в том числе на национальном правовом портале pravo.by.</p>
+        <div class="dc-rows dc-rows--group">
+          <component
+            :is="doc.href ? 'a' : 'div'"
+            v-for="doc in groupDocs"
+            :key="doc.title"
+            :href="doc.href || undefined"
+            :target="doc.href ? '_blank' : undefined"
+            :rel="doc.href ? 'noopener' : undefined"
+            class="dc-row"
+          >
+            <span class="dc-thumb"><ApIcon name="doc" class="dc-ico" /></span>
+            <div class="dc-main">
+              <h3 class="dc-title">{{ doc.title }}</h3>
+              <p class="dc-desc">{{ doc.desc }}</p>
+              <span class="dc-meta">{{ doc.category }}</span>
+            </div>
+            <span v-if="doc.href" class="dj-more dc-more">Смотреть PDF</span>
+          </component>
+        </div>
+      </div>
+    </section>
     <AppleCta title="Обсудим ваш объект" lede="Инженер ESP подберёт решение с учётом действующих норм и требований к сбросу." />
   </div>
 </template>
@@ -81,6 +108,16 @@ const filteredDocs = computed(() => {
   }
   return r
 })
+
+// Группа нормативов по очистным сооружениям. Ссылка на PDF подставляется,
+// если такой документ уже лежит в общем списке (ref = id); иначе только название и описание.
+const hrefOf = (id) => documents.value.find(d => d.id === id)?.href || ''
+const groupDocs = computed(() => [
+  { title: 'СанПиН 2.1.2.12-33-2005', desc: 'Санитарные нормы и правила по охране поверхностных вод от загрязнения: требования к сбросу очищенных сточных вод.', category: 'Охрана вод', href: hrefOf(1) },
+  { title: 'ТКП 17.06-08-2012', desc: 'Порядок установления нормативов допустимых сбросов химических и иных веществ в составе сточных вод в водные объекты.', category: 'Нормативы сброса', href: hrefOf(15) },
+  { title: 'ТКП 45-4.01-202-2010', desc: 'Очистные сооружения сточных вод. Строительные нормы проектирования.', category: 'Проектирование', href: '' },
+  { title: 'Водный кодекс Республики Беларусь', desc: 'Закон от 30 апреля 2014 г. № 149-З: водопользование, охрана вод, специальное водопользование.', category: 'Законодательство', href: '' }
+])
 
 useHead({
   title: 'Нормативная документация | ESP',
@@ -117,6 +154,10 @@ useHead({
 .dc-desc { font-size: 17px; line-height: 1.47; letter-spacing: -0.022em; color: var(--dj-ink); }
 .dc-meta { font-size: 14px; letter-spacing: -0.016em; color: #5E5E5E; }
 .dc-more { flex-shrink: 0; font-size: 17px; color: #002366; }
+.dc-sec--group { padding-top: 0; }
+.dc-group-h { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.125; font-weight: 600; color: var(--dj-ink); }
+.dc-group-lede { margin-top: 8px; max-width: 64ch; font-size: 17px; line-height: 1.47; color: #5E5E5E; }
+.dc-rows--group { margin-top: 24px; }
 .dc-empty { padding: 40px 0; text-align: center; font-size: 17px; color: #5E5E5E; }
 @media (max-width: 767px) {
   .dc-tabs { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }

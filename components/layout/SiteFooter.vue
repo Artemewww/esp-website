@@ -88,7 +88,7 @@ const services = [
   { t: 'Где нас найти', more: 'Контакты', to: '/contacts', icon: 'M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z' }
 ]
 const cols = [
-  { h: 'Решения для бизнеса', links: solutions.map((s) => ({ title: s.title, to: `/solutions/${s.slug}` })) },
+  { h: 'Отраслевые решения', links: solutions.map((s) => ({ title: s.title, to: `/solutions/${s.slug}` })) },
   { h: 'Технологии', links: [...technologies, { title: 'LiDAR-сканирование', to: '/technologies#lidar' }, { title: 'Цифровые двойники', to: '/technologies#digital-twin' }] },
   { h: 'Компания', links: [
     { title: 'О компании', to: '/about' }, { title: 'Карьера', to: '/career' },

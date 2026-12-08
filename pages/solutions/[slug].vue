@@ -12,6 +12,15 @@
       </div>
     </section>
 
+    <!-- Технология USBF: 6 стадий очистки (правка 08.12) -->
+    <section id="tech" class="ax-sec sl-anchor" aria-labelledby="sl-tech-h">
+      <div class="ax-wrap ax-head dj-reveal">
+        <h2 id="sl-tech-h" class="ax-h2">Технология USBF: 6 стадий очистки</h2>
+        <div class="ax-actions"><NuxtLink to="/technologies" class="ax-link">О технологии</NuxtLink></div>
+      </div>
+      <AppleWhy :items="techCards" />
+    </section>
+
     <!-- Реализованные объекты: галерея «Главное» с паузой и стрелками -->
     <div v-if="items.length" id="objects" class="sl-anchor">
       <AppleHighlights title="Реализованные объекты" :items="objectSlides">
@@ -20,7 +29,7 @@
     </div>
 
     <!-- Цифры отрасли: бенто -->
-    <section v-if="facts.length" class="sl-facts" aria-label="Цифры">
+    <section v-if="facts.length && !sol.hideStats" class="sl-facts" aria-label="Цифры">
       <div class="sl-ft-grid">
         <NuxtLink to="/projects" class="sl-ft sl-ft--map">
           <HomeBentoDotMap class="sl-ft__map" />
@@ -43,15 +52,6 @@
         <div class="ax-actions"><NuxtLink to="/equipment" class="ax-link">Весь каталог</NuxtLink></div>
       </div>
       <EquipNovRow class="sl-eq__row" :items="eq" bare />
-    </section>
-
-    <!-- Технологии: карусель карточек -->
-    <section id="tech" class="ax-sec sl-anchor" aria-labelledby="sl-tech-h">
-      <div class="ax-wrap ax-head dj-reveal">
-        <h2 id="sl-tech-h" class="ax-h2">Технологии</h2>
-        <div class="ax-actions"><NuxtLink to="/technologies" class="ax-link">Все технологии</NuxtLink></div>
-      </div>
-      <AppleWhy :items="techCards" />
     </section>
 
     <!-- Связаться -->
@@ -79,7 +79,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { solutions, solutionProjects, solutionObjectCount, solutionEquipment, technologies, contacts } from '~/composables/useSiteNav'
+import { solutions, solutionProjects, solutionObjectCount, solutionEquipment, technologies, usbfStages, contacts } from '~/composables/useSiteNav'
 import { technologiesList } from '~/composables/useTechnologies'
 import { useReveal } from '~/composables/useReveal'
 
@@ -122,7 +122,7 @@ const facts = [
   eq.length && { size: 'md', value: String(eq.length), label: 'Оборудование' }
 ].filter(Boolean)
 // Картинки карточек — сцены с нашим оборудованием: барабанное сито, прямоугольные аэротенки, флотатор, УФ
-const techCards = tech.map((t) => ({ title: t.title, text: t.desc, to: t.to, cover: `/images/technologies/cards/${t.to.split('/').pop()}.webp` }))
+const techCards = usbfStages.map((t) => ({ title: `${t.n}. ${t.title}`, text: t.text, to: t.to, cover: t.cover }))
 const otherColumns = others.map((o) => ({ title: o.title, text: o.short, image: o.cover, to: `/solutions/${o.slug}`, cta: 'Подробнее' }))
 
 const jump = (href) => {
@@ -132,7 +132,7 @@ const jump = (href) => {
 
 const ogOrigin = useRuntimeConfig().public.ogOrigin
 useHead({
-  title: `${sol.title} | Решения для бизнеса ESP`,
+  title: `${sol.title} | Отраслевые решения ESP`,
   meta: [
     { name: 'description', content: sol.lede },
     { property: 'og:title', content: `${sol.title} | ESP` },
@@ -144,7 +144,7 @@ useHead({
 
 useSchemaOrg([
   defineBreadcrumb([
-    { name: 'Решения для бизнеса', item: '/solutions' },
+    { name: 'Отраслевые решения', item: '/solutions' },
     { name: sol.title }
   ])
 ])

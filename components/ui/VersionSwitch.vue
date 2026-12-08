@@ -1,5 +1,5 @@
 <template>
-  <!-- Переключатель для показа клиенту: старая «/old-2025» ↔ новая главная «/».
+  <!-- Переключатель для показа клиенту: старая «/old-2025», новая (v1) и новая 2 (v2).
        Спрятан в узкий язычок у левого края: раскрывается по нажатию и сам
        сворачивается, чтобы не мешать смотреть страницу. -->
   <nav class="vs" :class="{ 'is-open': open }" aria-label="Версия главной страницы" @mouseleave="armClose" @mouseenter="cancelClose">
@@ -7,15 +7,28 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3" /></svg>
     </button>
     <div class="vs-pill">
-      <NuxtLink to="/old-2025" class="vs-btn" :class="{ 'is-on': !isNew }" @click="open = false">Старая версия</NuxtLink>
-      <NuxtLink to="/" class="vs-btn" :class="{ 'is-on': isNew }" @click="open = false">Новая версия</NuxtLink>
+      <a :href="hrefOld" class="vs-btn" :class="{ 'is-on': cur === 'old' }">Старая версия</a>
+      <a :href="hrefV1" class="vs-btn" :class="{ 'is-on': cur === 'v1' }">Новая версия</a>
+      <a :href="hrefV2" class="vs-btn" :class="{ 'is-on': cur === 'v2' }">Новая версия 2</a>
     </div>
   </nav>
 </template>
 
 <script setup>
+// Три версии для показа клиенту (08.12): старая, новая (v1, заморожена) и новая 2 (правки клиента).
+// v1 и v2 живут на разных адресах; на локальной сборке ссылки остаются относительными.
+const V1 = 'https://esp.167-86-81-209.sslip.io'
+const V2 = 'https://esp2.167-86-81-209.sslip.io'
 const route = useRoute()
-const isNew = computed(() => route.path.replace(/\/$/, '') !== '/old-2025')
+const host = ref('')
+onMounted(() => { host.value = location.host })
+const isV2Host = computed(() => host.value.startsWith('esp2.'))
+const isRemote = computed(() => host.value.endsWith('sslip.io'))
+const hrefOld = computed(() => (isRemote.value ? V1 : '') + '/old-2025')
+const hrefV1 = computed(() => (isRemote.value ? V1 + '/' : '/'))
+const hrefV2 = computed(() => (isRemote.value ? V2 + '/' : '/'))
+const cur = computed(() => (route.path.replace(/\/$/, '') === '/old-2025' ? 'old' : isV2Host.value || (!isRemote.value && SITE_VARIANT === 'v2') ? 'v2' : 'v1'))
+const SITE_VARIANT = 'v2'
 const open = ref(false)
 let t = 0
 const armClose = () => { clearTimeout(t); t = setTimeout(() => { open.value = false }, 1800) }

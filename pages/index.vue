@@ -4,51 +4,14 @@
     <!-- 1. Видео-слайдер объектов: та же лента роликов, что на боевом сайте -->
     <HomeObjectsSlider :items="heroItems" label="Объекты ESP" align-left />
 
-    <!-- 2. Ключевые метрики: бенто со счётчиками (только реальные данные проекта) -->
-    <section id="metrics" ref="metricsEl" class="hm-metrics" aria-label="ESP в цифрах">
-      <div class="hm-bento">
-        <div v-for="m in metrics" :key="m.label" class="hm-bn dj-reveal" :class="[`hm-bn--${m.kind}`, m.art && `hm-bn--art hm-bn--${m.art}`, m.dots && 'hm-bn--dots']">
-          <!-- «Живая» плитка: объект выходит за верхний край, низ прячется в плитке (#bento) -->
-          <GlintShield v-if="m.art === 'shield'" class="hm-bn__art hm-bn__art--shield" :src="artSrc.shield" />
-          <img v-else-if="m.art" class="hm-bn__art" :class="`hm-bn__art--${m.art}`" :srcset="srcset(artSrc[m.art])" sizes="(max-width: 734px) 100vw, 33vw" :src="artSrc[m.art]" alt="" aria-hidden="true" loading="lazy" decoding="async" />
-          <HomeBentoDotMap v-if="m.kind === 'hero'" class="hm-bn__map" />
-          <!-- «30 000»: точки слетаются в знак ESP, счётчик идёт синхронно со сборкой -->
-          <HomeBentoParticles v-if="m.dots" class="hm-bn__dots" @progress="(p) => { m.display = Math.round(m.value * p) }" />
-          <span v-if="m.eyebrow" class="hm-bn__eyebrow">{{ m.eyebrow }}</span>
-          <b class="hm-bn__num"><small v-if="m.prefix">{{ m.prefix }}</small>{{ m.display.toLocaleString('ru-RU') }}<em>{{ m.suffix }}</em></b>
-          <span class="hm-bn__label">{{ m.label }}</span>
-          <NuxtLink v-if="m.to && m.link" :to="m.to" class="hm-bn__go">{{ m.link }} ›</NuxtLink>
-          <!-- Вся плитка — ссылка на свой раздел -->
-          <NuxtLink v-if="m.to" :to="m.to" class="hm-bn__hit" :aria-label="m.label" tabindex="-1" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Бренд-высказывание: фирменный «Лист» наполняется водой при прокрутке (#70) -->
-    <HomeWaveFill />
-
-    <!-- 4. Почему нам доверяют: четыре плитки 2×2, как у DJI -->
-    <section class="hm-trust" aria-labelledby="trust-h">
-      <div class="dj-wrap dj-center hm-head dj-reveal">
-        <h2 id="trust-h" class="dj-h2">Почему нам доверяют</h2>
-      </div>
-      <div class="hm-tt-grid">
-        <!-- Карточки как на apple.com/store: текст сверху, предмет «вырастает» из нижнего края, круглая кнопка «+» -->
-        <NuxtLink v-for="f in trustFactors" :key="f.title" :to="f.to" class="hm-tt dj-reveal" :class="[`hm-tt--${f.kind}`, f.title.includes('USBF') && 'hm-tt--usbf']" :aria-label="f.title">
-          <span class="hm-tt__text">
-            <span class="hm-tt__eyebrow">{{ f.caption }}</span>
-            <span class="hm-tt__title">{{ f.title }}</span>
-            <span class="hm-tt__sub">{{ f.text }}</span>
-          </span>
-          <img class="hm-tt__img" :src="f.image" :alt="f.alt" loading="lazy" decoding="async" />
-          <UsbfSticker v-if="f.title.includes('USBF')" kind="main" :tilt="-9" :size="0.6" class="hm-tt__usbf" />
-          <span class="hm-tt__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 6v12M6 12h12" /></svg></span>
-        </NuxtLink>
-      </div>
-    </section>
+    <!-- 2–4. Со старой главной (правки 08.12): полоска цифр, «Синергия», шаги USBF -->
+    <HomeLegacyBlocks part="a" />
 
     <!-- 5. Технологии — цифровой двойник (скан → BIM → эксплуатация) -->
     <HomeTechShowcase />
+
+    <!-- Видео-мозаика со старой главной (правки 08.12) -->
+    <HomeLegacyBlocks part="b" />
 
     <!-- 6. Полный цикл: карусель роликов с объектов -->
     <section class="hm-reel" aria-labelledby="reel-h">
@@ -71,7 +34,7 @@
       </div>
     </section>
 
-    <!-- 7. Решения для бизнеса: отрасли высокими карточками -->
+    <!-- 7. Отраслевые решения: отрасли высокими карточками -->
     <section class="hm-fields" aria-labelledby="fields-h">
       <div class="dj-wrap dj-center hm-head dj-reveal">
         <h2 id="fields-h" class="dj-h2">Решения по отраслям</h2>
@@ -115,36 +78,8 @@
       <div class="dj-wrap hm-eq-phone"><EquipNovRow :items="[...equipShow, ...equipRest]" layout="grid" bare phone2 /></div>
     </section>
 
-    <!-- 10. Стандарт качества: СТБ 2672-2025 -->
-    <section class="dj-sec dj-sec--soft hm-lean" aria-labelledby="lean-h">
-      <div class="dj-wrap">
-        <div class="dj-center dj-reveal">
-          <span class="dj-eyebrow">Стандарт качества</span>
-          <h2 id="lean-h" class="dj-h2 hm-lean__h">Система бережливого менеджмента по СТБ 2672-2025</h2>
-          <p class="dj-lede hm-lean__lede">
-            Мы придерживаемся принципов бережливого производства и непрерывного совершенствования: минимум потерь,
-            максимум ценности для заказчика и прозрачность на каждом этапе — от проектирования до эксплуатации.
-          </p>
-          <div class="hm-lean__tags"><span>#кайдзен</span><span>#5S</span><span>#TQM</span><span>#JIT</span></div>
-        </div>
-        <figure class="hm-lean__photo dj-reveal">
-          <img :srcset="srcset(LEAN_IMAGE)" sizes="(max-width: 734px) 100vw, 33vw" :src="LEAN_IMAGE" alt="Инженер ESP управляет станцией с пульта" loading="lazy" decoding="async" />
-        </figure>
-        <div class="hm-lean__grid">
-          <article v-for="p in leanPrinciples" :key="p.title" class="hm-lean__card dj-reveal">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="p.icon" /></svg>
-            <h3>{{ p.title }}</h3>
-            <p>{{ p.text }}</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- #64: отзывы заказчиков и логотипы клиентов -->
-    <HomeTrustBlock />
-
-    <!-- 11. Призыв к сотрудничеству: единый блок с сотрудниками ESP, как на остальных страницах -->
-    <AppleCta eyebrow="Следующий шаг" title="Обсудим ваш проект" lede="Подготовим решение под требования объекта: технологию, оборудование и состав работ." />
+    <!-- Со старой главной (правки 08.12): СТБ (светлый), партнёры, отзывы, призыв -->
+    <HomeLegacyBlocks part="c" />
   </div>
 </template>
 

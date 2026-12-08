@@ -12,7 +12,7 @@
         <figcaption class="cr-hero-copy">
           <span class="cr-hero-eyebrow">Работа в ESP</span>
           <h1 class="cr-hero-title">Работа в&nbsp;ЭкоСервисПроект</h1>
-          <p class="cr-hero-lede">Мы ищем инженеров, специалистов и рабочих для проектирования, производства и&nbsp;пусконаладки очистных сооружений.</p>
+          <p class="cr-hero-lede">Мы приглашаем инженеров, специалистов по&nbsp;проектированию, рабочих для&nbsp;производства и&nbsp;пусконаладки очистных сооружений.</p>
           <span class="cr-hero-act">
             <a href="#vacancies" class="dj-btn dj-btn--white dj-btn--lg">Смотреть вакансии</a>
             <a href="#forms" class="dj-more dj-more--light">Заполнить анкету</a>
@@ -55,7 +55,7 @@
       overlay="/images/career/river-emerald-water.webp"
       alt="Изумрудные изгибы лесной реки с высоты"
       title="Каждый объект&nbsp;—<br>это чистые реки<br>и&nbsp;озёра Беларуси."
-      text="От&nbsp;проекта до&nbsp;пусконаладки: вы видите, как ваша работа становится действующей станцией."
+      text="От&nbsp;проекта до&nbsp;пусконаладки: вы видите, как Ваша работа становится действующей станцией."
     />
 
     <!-- Фирменный фильм: показать компанию быстрее, чем описать -->
@@ -80,8 +80,8 @@
       <CareerManifesto
         variant="warm"
         eyebrow="Что мы даём"
-        title="Здесь есть всё, чтобы работать спокойно."
-        text="Всё, что ниже,&nbsp;— условия, которые компания фиксирует при&nbsp;трудоустройстве."
+        title="Работа, которая движет вперёд."
+        text="Живой проект, сильная команда и&nbsp;понятные условия: всё, что ниже,&nbsp;— фиксируется при&nbsp;трудоустройстве."
       />
       <CareerBenefitsBento :items="benefits" />
     </section>
@@ -168,24 +168,6 @@
       </div>
     </section>
 
-    <!-- ПЕРСОНАЛЬНЫЕ ДАННЫЕ -->
-    <section id="privacy" class="dj-sec dj-sec--soft cr-anchor">
-      <div class="cr-narrow">
-        <h2 class="dj-h2 dj-reveal">Обработка персональных данных</h2>
-        <div class="cr-acc dj-reveal">
-          <article v-for="d in privacyDocs" :key="d.id" class="cr-item">
-            <button type="button" class="cr-q" :aria-expanded="openedDoc === d.id" @click="toggleDoc(d.id)">
-              <b>{{ d.title }}</b>
-              <span class="cr-plus" :class="{ 'is-open': openedDoc === d.id }" aria-hidden="true"></span>
-            </button>
-            <div v-show="openedDoc === d.id" class="cr-a">
-              <p class="cr-text">{{ d.text }}</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Финальный призыв -->
     <AppleCta
       title="Присоединяйтесь к команде ESP"
@@ -208,7 +190,7 @@ useReveal(root)
 
 // Общие контакты компании: личные имена, фото и номера сотрудников
 // на сайте не публикуем.
-const HR_EMAIL = 'info@ecoservisproekt.com'
+const HR_EMAIL = 'ecoservisproekt@mail.ru'
 const HR_PHONE = '+375 (17) 238-11-41'
 const HR_PHONE_RAW = '+375172381141'
 
@@ -274,9 +256,9 @@ const benefits = [
 
 const hiringSteps = [
   { img: '/images/team/work/esp-work-17.jpg', alt: 'Сотрудник ESP за компьютером', title: 'Отклик', desc: 'Вы откликаетесь на вакансию письмом или присылаете заполненную анкету на почту отдела кадров.' },
-  { img: '/images/team/work/esp-work-37.jpg', alt: 'Отдел ESP изучает документы', title: 'Рассмотрение', desc: 'Отдел кадров изучает анкету и при совпадении по опыту связывается с вами.' },
   { img: '/images/team/real/board.webp', alt: 'Разговор с руководителем направления', title: 'Собеседование', desc: 'Разговор с руководителем направления: задачи, условия, ожидания по зарплате.' },
-  { img: '/images/team/real/site.webp', alt: 'Сотрудник ESP на площадке', title: 'Выход на работу', desc: 'Официальное оформление по ТК РБ и знакомство с командой на площадке.' }
+  { img: '/images/team/real/site.webp', alt: 'Сотрудник ESP на площадке', title: 'Выход на работу', desc: 'Официальное оформление по ТК РБ и знакомство с командой на площадке.' },
+  { img: '/images/team/real/board.webp', alt: 'Наставник и новый сотрудник ESP', title: 'Адаптация', desc: 'Мы не просто ставим на рабочее место, а адаптируем, вовлекаем и помогаем найти своё место в команде ESP.' }
 ]
 
 const life = [
@@ -311,17 +293,6 @@ const faq = [
 
 const openedFaq = ref(null)
 const toggleFaq = (q) => { openedFaq.value = openedFaq.value === q ? null : q }
-
-// Тексты юридических разделов заказчиком пока не переданы — структура
-// готова к их подстановке.
-const privacyDocs = [
-  { id: 'policy', title: 'Политика в отношении обработки персональных данных', text: 'Текст политики готовится отделом кадров и будет размещён здесь.' },
-  { id: 'rights', title: 'Права субъекта персональных данных', text: 'Перечень прав соискателя готовится отделом кадров и будет размещён здесь.' },
-  { id: 'consent', title: 'Последствия дачи и отзыва согласия', text: 'Разъяснение последствий готовится отделом кадров и будет размещено здесь.' }
-]
-
-const openedDoc = ref(null)
-const toggleDoc = (id) => { openedDoc.value = openedDoc.value === id ? null : id }
 
 useHead({
   title: 'Работа в ESP | Вакансии и анкеты ЭкоСервисПроект',

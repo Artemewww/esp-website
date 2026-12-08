@@ -2,7 +2,7 @@
   <div id="top" ref="root" class="so">
     <!-- Первый экран: четыре отрасли раскрывающимися панелями на всю высоту окна; название страницы — в полосе, которая выезжает при прокрутке -->
     <section id="fields" class="so-hero so-anchor" aria-labelledby="so-h">
-      <h1 id="so-h" class="so-sr">Решения для бизнеса</h1>
+      <h1 id="so-h" class="so-sr">Отраслевые решения</h1>
       <div class="so-hero__panels">
         <NuxtLink
           v-for="(s, i) in solutions"
@@ -35,7 +35,7 @@
     </section>
 
     <AppleSubBar
-      title="Решения для бизнеса"
+      title="Отраслевые решения"
       :links="[{ href: '#fields', label: 'Отрасли' }, { href: '#steps', label: 'Под ключ' }]"
       :cta="{ to: '/contacts#contact-form', label: 'Обсудить проект' }"
     />
@@ -95,10 +95,10 @@ function plural (n, f) {
 const ogOrigin = useRuntimeConfig().public.ogOrigin
 const desc = solutions.map((s) => `${s.title}: ${s.short.toLowerCase()}`).join('. ') + '.'
 useHead({
-  title: 'Решения для бизнеса | ESP',
+  title: 'Отраслевые решения | ESP',
   meta: [
     { name: 'description', content: desc },
-    { property: 'og:title', content: 'Решения для бизнеса | ESP' },
+    { property: 'og:title', content: 'Отраслевые решения | ESP' },
     { property: 'og:description', content: desc },
     { property: 'og:image', content: `${ogOrigin}/images/og-esp.png` }
   ],
@@ -110,7 +110,7 @@ useHead({
 <style scoped>
 .so { background: #fff; }
 .so-anchor { scroll-margin-top: 108px; }
-/* Первый экран «Решения для бизнеса» */
+/* Первый экран «Отраслевые решения» */
 .so-hero { padding: 12px 0; background: #fff; font-family: var(--dj-font); }
 .so-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .so-hero__copy { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
@@ -158,7 +158,7 @@ useHead({
 <style scoped>
 .so { background: #fff; }
 .so-anchor { scroll-margin-top: 108px; }
-/* Первый экран «Решения для бизнеса» */
+/* Первый экран «Отраслевые решения» */
 .so-hero { padding: 12px 0; background: #fff; font-family: var(--dj-font); }
 .so-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 900px) {

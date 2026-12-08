@@ -3,9 +3,6 @@
        фильтр-капсулы по группам, сетка плиток с рендером на светло-сером поле. -->
   <div ref="root" class="eqc" :class="{ 'is-tucked': tucked }">
     <h1 class="eqc-sr">Каталог оборудования ESP</h1>
-    <!-- Сверху сразу ряд карточек изделий ESP -->
-    <EquipNovRow class="eqc-top" :items="renderedEquipment" />
-
     <section id="catalog" ref="catEl" class="eqc-cat">
       <!-- Телефон: каталог — меню второго уровня, липнет под шапкой; под ним липнут фильтры -->
       <div class="eqc-bar">
@@ -72,7 +69,6 @@
 </template>
 
 <script setup>
-import { renderedEquipment } from '~/composables/useSiteNav'
 import { ref, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { renderOf } from '~/utils/equipVisual'
 import { useReveal } from '~/composables/useReveal'
@@ -88,7 +84,11 @@ useReveal(root)
 const ordered = computed(() => [...equipment.value].sort((a, b) => (renderOf(b) ? 1 : 0) - (renderOf(a) ? 1 : 0)))
 const featured = computed(() => ordered.value.find((p) => p.slug === 'flotation-units') || ordered.value[0])
 const ALL = 'Всё оборудование'
-const tabs = computed(() => [ALL, ...new Set(ordered.value.map((p) => p.category).filter(Boolean))])
+const CAT_ORDER = ['Механическая очистка', 'Физико-химическая очистка', 'Локальные очистные типа БЦ в модульном исполнении', 'Биологическая очистка от 100 м³/сут', 'Обработка осадка', 'Доочистка / микрофильтрация', 'Учёт сточных вод', 'Воздухоснабжение / система аэрации', 'КНС и ливневые']
+const tabs = computed(() => {
+  const have = new Set(ordered.value.map((p) => p.category).filter(Boolean))
+  return [ALL, ...CAT_ORDER.filter((c) => have.has(c)), ...[...have].filter((c) => !CAT_ORDER.includes(c))]
+})
 const tab = ref(ALL)
 const shown = computed(() => (tab.value === ALL ? ordered.value : ordered.value.filter((p) => p.category === tab.value)))
 const countOf = (t) => (t === ALL ? ordered.value.length : ordered.value.filter((p) => p.category === t).length)

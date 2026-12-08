@@ -4,7 +4,7 @@
        медиа (полноэкранный ролик, сплит «кадр + текст», плитки деталей) →
        характеристики → объекты → смежное оборудование → таблица сравнения → CTA.
        Блоки без данных у конкретной позиции не показываются. -->
-  <div v-if="product" ref="root" class="eqp-page">
+  <div v-if="product" ref="root" class="eqp-page" :class="{ 'eqp-page--light': isLight }">
     <EquipHeroBanner :product="product" :slides="heroSlides" :tagline="heroTagline" @more="jump('#overview')" />
 
     <div class="eqp-subnav">
@@ -73,6 +73,7 @@
             </ul>
           </div>
         </div>
+        <h3 v-if="isLight && looseList.length" class="eqp-h3 eqp-center dj-reveal">Материалы и исполнение</h3>
         <ul v-if="looseList.length" class="eqp-list eqp-list--loose dj-reveal">
           <li v-for="it in looseList" :key="it.label || it">
             <template v-if="it.label"><b>{{ it.label }}.</b> {{ it.value }}</template>
@@ -129,7 +130,7 @@
     </section>
 
     <!-- Смежное оборудование: крупная плитка и ряд карточек, как «аксессуары» -->
-    <section v-if="accessories.length" class="eqp-sec eqp-acc">
+    <section v-if="accessories.length && !isLight" class="eqp-sec eqp-acc">
       <div class="dj-wrap">
         <h2 class="eqp-sec-title eqp-center dj-reveal">Смежное оборудование</h2>
         <EquipNovRow class="eqp-acc-row" :items="accessories" layout="grid" bare />
@@ -140,7 +141,7 @@
     </section>
 
     <!-- Сравнение: таблица из трёх позиций -->
-    <section v-if="compare.length > 1" class="eqp-sec eqp-cmp">
+    <section v-if="compare.length > 1 && !isLight" class="eqp-sec eqp-cmp">
       <div class="dj-wrap">
         <h2 class="eqp-sec-title eqp-center dj-reveal">Сравните оборудование</h2>
         <div class="eqp-cmp-scroll dj-reveal">
@@ -192,6 +193,8 @@ const root = ref(null)
 useReveal(root)
 
 const product = computed(() => getBySlug(route.params.slug))
+// Микрофильтры: светлая страница (#f0f2f5, тёмный текст), без смежного оборудования и сравнения
+const isLight = computed(() => product.value?.slug === 'microfilters-sand-traps')
 const photo = computed(() => product.value?.photo || product.value?.image)
 const render = computed(() => renderOf(product.value))
 // Первая фраза описания уже стоит в шапке — ниже её не повторяем
@@ -341,7 +344,7 @@ const splits = computed(() => {
     { src: cutOf(p), fit: 'cut' }
   ].filter(ok)
   if (p.advantages?.length && imgs[0]) out.push({ key: 'adv', title: 'Преимущества', list: p.advantages, media: { ...imgs.shift(), alt: p.name } })
-  if (mats.length && imgs[0]) out.push({ key: 'mat', title: 'Материалы и исполнение', list: mats, media: { ...imgs.shift(), alt: p.name } })
+  if (mats.length && imgs[0] && p.slug !== 'microfilters-sand-traps') out.push({ key: 'mat', title: 'Материалы и исполнение', list: mats, media: { ...imgs.shift(), alt: p.name } })
   return out
 })
 const VIEWS = [['front', 'Вид спереди'], ['side', 'Вид сбоку'], ['top', 'Вид сверху']]
@@ -437,6 +440,10 @@ useSchemaOrg([
 /* Макет DJI Mavic 4 Pro: чёрная страница, центрированные заголовки разделов,
    полноэкранные медиа, сплиты, сетки 2/3 колонки; шкала Apple/SF */
 .eqp-page { --ink: #EDEDED; --mute: #8A8A8A; --line: #333333; --tile: #1A1A1A; background: #000; color: var(--ink); font-family: var(--dj-font); letter-spacing: -0.022em; overflow-x: clip; }
+.eqp-page--light { --ink: #14171c; --mute: #5b6470; --line: #d5d9df; --tile: #e4e8ee; background: #f0f2f5; }
+.eqp-page--light .eqp-ico, .eqp-page--light .eqp-keys-grid b, .eqp-page--light .eqp-tile figcaption, .eqp-page--light .eqp-more { color: var(--ink); }
+.eqp-page--light .eqp-list li::before { background: #002366; }
+.eqp-page--light .eqp-btn:focus-visible, .eqp-page--light .eqp-more:focus-visible { outline-color: #002366; }
 .eqp-center { text-align: center; }
 .eqp-sec { padding: clamp(52px, 10vw, 140px) 0; }
 .eqp-eyebrow { display: block; margin-bottom: 12px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.19; font-weight: 600; letter-spacing: 0.011em; color: var(--mute); }

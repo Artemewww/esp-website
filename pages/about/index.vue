@@ -61,7 +61,7 @@
     </section>
 
     <!-- ===== Природа очищает воду: схематичный разрез слоёв ===== -->
-    <AboutLayers title="Природа очищает воду слой за слоем" lede="Песок, глина и корни фильтруют её веками. Мы переняли этот принцип у самой земли." />
+    <AboutLayers title="Природа очищает воду слой за слоем" lede="Песок, глина и корни фильтровали воду веками. Мы переняли этот принцип у земли, а в XXI веке добавили сверху станцию: воду поднимают, очищают и возвращают природе." />
 
     <!-- ===== Путь компании: вертикальная лента со шкалой прокрутки ===== -->
     <section id="history" class="dj-sec ap-sec ap-sec--visible">
@@ -84,10 +84,8 @@
       </div>
 
       <div class="dj-wrap ap-stack">
-        <article v-for="(st, i) in chapters" :key="st.title" class="ap-chap" :class="{ 'ap-chap--rev': i % 2 }" :style="{ '--i': i }">
-          <div class="ap-chap__media">
-            <img :srcset="srcset(IMAGES[st.img])" sizes="100vw" :src="IMAGES[st.img]" :alt="st.alt" width="2400" height="1350" loading="lazy" decoding="async" />
-          </div>
+        <article v-for="(st, i) in chapters" :key="st.title" class="ap-chap" :style="{ '--i': i }">
+          <img class="ap-chap__bg" :srcset="srcset(IMAGES[st.img])" sizes="100vw" :src="IMAGES[st.img]" :alt="st.alt" width="2400" height="1350" loading="lazy" decoding="async" />
           <div class="ap-chap__body">
             <span class="ap-chap__k">{{ st.kicker }}</span>
             <h3 class="ap-chap__h">{{ st.title }}</h3>
@@ -101,7 +99,7 @@
     <!-- ===== Оборудование ESP: горизонтальная галерея ===== -->
     <section class="dj-sec ap-sec">
       <div class="dj-wrap ap-head">
-        <h2 class="ap-h dj-reveal">Собственный цех</h2>
+        <h2 class="ap-h dj-reveal">Собственное производство</h2>
         <p class="dj-lede dj-reveal">Оборудование ESP производится в Заславле. Качество контролируется на каждом узле.</p>
         <div class="dj-links dj-reveal"><NuxtLink to="/equipment" class="dj-more">Каталог оборудования</NuxtLink></div>
       </div>
@@ -120,16 +118,6 @@
       </div>
     </section>
 
-    <!-- ===== Что даёт одна система + команда ===== -->
-    <section class="dj-sec dj-sec--soft ap-sec">
-      <div class="dj-wrap">
-        <div class="ap-head">
-          <h2 class="ap-h dj-reveal">Что даёт одна система</h2>
-        </div>
-      </div>
-      <AboutSystemBento :items="systemBento" />
-    </section>
-
     <!-- ===== Эталон качества ===== -->
     <section id="quality" class="dj-sec ap-sec">
       <div class="dj-wrap">
@@ -140,7 +128,7 @@
           <div class="ap-q__text">
             <span class="dj-eyebrow dj-reveal">Эталон качества</span>
             <h2 class="ap-h dj-reveal">Знак, который ставится на объекте</h2>
-            <p class="dj-lede dj-reveal">Знак качества ESP для экологических объектов.</p>
+            <p class="dj-lede dj-reveal">Знак качества ESP для экологических объектов. Работаем по принципам бережливого производства Lean: без потерь на каждом этапе, от проекта до отгрузки.</p>
             <ul class="ap-q__facts">
               <li v-for="f in qualityFacts" :key="f.value" class="dj-reveal"><b>{{ f.value }}</b><span>{{ f.label }}</span></li>
             </ul>
@@ -215,7 +203,9 @@ const IMAGES = {
   introPoster: '/videos/hero/about-intro.jpg',
   film: '/videos/hero/ESP_final_040926_1080.mp4', // полный фильм о компании
   filmPoster: '/images/ESP_video_final_poster.jpg',
+  // TODO: фото инженера будет заменено на новое (правка клиента 08-12), пока прежний кадр
   design: '/images/services/idea-table.webp', // глава «Проектирование»
+  lab: '/images/technologies/cards/biological-treatment.webp', // глава «Собственная лаборатория»: пока кадр биологической очистки
   lidar: '/images/digital-twin/pointcloud-esp.webp', // глава «Облако точек»
   production: '/images/about/press-brake-closeup.webp', // глава «Производственная база»
   usbf: '/images/home/covers/usbf-cutaway.webp', // глава «Технология USBF»: разрез блока USBF (сгенерировано по правке владельца)
@@ -302,11 +292,14 @@ const chapters = [
   {
     img: 'usbf', kicker: 'Решения на базе USBF', title: 'Технология USBF', alt: 'Блок USBF в разрезе: аноксидная зона, аэрация, осветлитель со слоем ила',
     text: ['Внедряем технологию USBF под задачи конкретного объекта. Опираемся на 28 лет практики в биологической очистке сточных вод.']
+  },
+  {
+    img: 'lab', kicker: 'Контроль очистки', title: 'Собственная лаборатория сточных вод', alt: 'Биологическая очистка сточных вод: активный ил',
+    text: ['Анализируем показатели очистки и изучаем видовое разнообразие микрофлоры активного ила.']
   }
 ]
 
 const products = [
-  ['flotation', 'flotation-units'],
   ['polymer-station', 'polymer-dosing-station'],
   ['microfilter', 'microfilters-sand-traps'],
   ['belt-filter-press', 'filter-press'],
@@ -315,18 +308,8 @@ const products = [
   ['screw-conveyor', 'screw-conveyor']
 ].map(([file, slug]) => ({ src: `/images/equipment/cut/${file}.webp`, slug, name: getBySlug(slug)?.name || '' }))
 
-// «Что даёт одна система»: бенто (components/about/SystemBento.vue); лидар и двойник — утверждённые слои /images/digital-twin
-const systemBento = [
-  { size: 'lg', image: '/images/about/press-brake-team.webp', alt: 'Листогибочный пресс в цехе ESP', kicker: 'Производство', label: 'Собственное производство в Заславле' },
-  { size: 'sm', tall: true, kicker: 'Команда', label: 'Собственный штат специалистов', people: '/images/about/team-pair.webp', alt: 'Сотрудники ESP в фирменных поло' },
-  { size: 'md', art: '/images/digital-twin/layer-lidar-b.webp', alt: 'Облако точек: дрон с лидаром сканирует площадку очистных сооружений', label: 'Лидарное сканирование площадки с сантиметровой точностью' },
-  { size: 'md', image: '/images/digital-twin/pointcloud-esp.webp', alt: 'Цифровой двойник очистных сооружений', label: 'Цифровой двойник для эксплуатации' },
-  { size: 'sm', image: '/images/about/lean-gears.webp', alt: 'Стальные шестерни в зацеплении — бережливое производство', value: 'Lean', label: 'Бережливое производство по принципам Lean' },
-  { size: 'sm', art: '/images/digital-twin/layer-bim-b.webp', alt: 'BIM-модель очистных сооружений', label: '3D-проектирование и BIM-модель объекта' },
-  { size: 'sm', art: '/images/brand/esp-drop-quality.webp', alt: 'Знак «Эталон качества ESP»', label: 'Контроль качества на каждом этапе' }
-]
-
 const qualityFacts = [
+  { value: 'Lean', label: 'бережливое производство и контроль качества на каждом этапе' },
   { value: 'Аттестат', label: '2-й категории сложности проектирования' },
   { value: 'Под ключ', label: 'единая ответственность: проект, оборудование, пусконаладка' }
 ]
@@ -505,27 +488,26 @@ useHead({
 .ap-gal__track--eq { padding-top: 120px; }
 .ap-eq { width: min(300px, 82vw); }
 
-/* ===== Главы «Одной системы»: белые карточки, каждая следующая наезжает поверх (sticky stack) ===== */
+/* ===== Главы «Одной системы»: фото на всю карточку, тёмный градиент, белый текст; следующая наезжает поверх (sticky stack) ===== */
 .ap-stack { display: grid; gap: 28px; padding-bottom: 4vh; }
 .ap-chap {
   position: sticky;
   top: calc(var(--dj-header-h, 44px) + 52px + 24px + var(--i, 0) * 14px);
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  display: flex;
+  align-items: flex-end;
   min-height: min(540px, calc(100vh - var(--dj-header-h, 44px) - 52px - 120px));
   border-radius: var(--r-lg);
   overflow: hidden;
-  background: #fff;
+  background: #0b1a2b;
   box-shadow: var(--sh-2, 0 10px 40px rgba(0, 0, 0, 0.08));
 }
-.ap-chap__media { position: relative; min-height: 100%; background: #EDEDED; }
-.ap-chap__media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.ap-chap--rev .ap-chap__media { order: 2; }
-.ap-chap__body { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 64px); }
-.ap-chap__k { font-size: 15px; font-weight: 600; color: var(--dj-blue); }
-.ap-chap__h { margin-top: 8px; font-size: clamp(28px, 3vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; color: var(--dj-ink); }
-.ap-chap__p { margin-top: 16px; font-size: var(--t-body); line-height: var(--t-body-lh); color: var(--dj-text); max-width: 44ch; }
-.ap-chap .dj-more { margin-top: 18px; }
+.ap-chap__bg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.ap-chap::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(0, 8, 20, 0.88) 0%, rgba(0, 8, 20, 0.55) 45%, rgba(0, 8, 20, 0.08) 100%); pointer-events: none; }
+.ap-chap__body { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(24px, 4vw, 56px); max-width: 720px; color: #fff; }
+.ap-chap__k { font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.78); }
+.ap-chap__h { margin-top: 8px; font-size: clamp(28px, 3vw, 44px); line-height: 1.1; font-weight: 600; letter-spacing: -0.015em; color: #fff; }
+.ap-chap__p { margin-top: 14px; font-size: var(--t-body); line-height: var(--t-body-lh); color: rgba(255, 255, 255, 0.92); max-width: 52ch; }
+.ap-chap .dj-more { margin-top: 18px; color: #fff; }
 
 /* Собственный цех: реальный кадр во всю ширину контейнера */
 .ap-shop { margin-top: 0; margin-bottom: clamp(24px, 4vw, 48px); }
@@ -553,9 +535,7 @@ useHead({
   .ap-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* Планшет и телефон: фото сверху, текст снизу — та же стопка */
   .ap-stack { gap: 20px; }
-  .ap-chap { grid-template-columns: minmax(0, 1fr); min-height: 0; top: calc(var(--dj-header-h, 44px) + 48px + 12px + var(--i, 0) * 10px); border-radius: var(--r-md); }
-  .ap-chap__media { min-height: 0; aspect-ratio: 16 / 10; }
-  .ap-chap--rev .ap-chap__media { order: 0; }
+  .ap-chap { min-height: 420px; top: calc(var(--dj-header-h, 44px) + 48px + 12px + var(--i, 0) * 10px); border-radius: var(--r-md); }
   .ap-chap__body { padding: 22px 20px 26px; }
   .ap-chap__p { margin-top: 12px; }
 }

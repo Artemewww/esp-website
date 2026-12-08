@@ -3,7 +3,7 @@
     <DjPageHero
       eyebrow="Партнёры"
       title="Партнёры и технологическая совместимость"
-      lede="ESP работает во взаимодействии с проектными институтами, поставщиками, интеграторами систем автоматизации и государственными органами."
+      lede="ESP работает во взаимодействии с проектными институтами, поставщиками, интеграторами систем автоматизации и государственными компаниями."
     />
 
     <section class="pt-sec">
@@ -19,7 +19,7 @@
       </div>
     </section>
 
-    <section class="dj-sec dj-sec--dark">
+    <section class="dj-sec pt-blue">
       <div class="dj-wrap">
         <div class="dj-center dj-reveal">
           <span class="dj-eyebrow">Интеграция</span>
@@ -88,12 +88,14 @@ const partners = [
   { name: 'AeroStrux', desc: 'Аэрационное напорное оборудование' },
   { name: 'Nordic Hydro', desc: 'Поставка полых волокон для мембран' },
   { name: 'EcoTech', desc: 'Экологическая сертификация проектов' },
-  { name: 'PureFlow', desc: 'Запорно-регулирующая арматура' }
+  { name: 'PureFlow', desc: 'Запорно-регулирующая арматура' },
+  { name: 'DJI', desc: 'LiDAR-съёмка' },
+  { name: 'Autodesk', desc: 'Программное обеспечение' }
 ]
 
 const integrationStandards = [
   { title: 'Интеграция с BIM', spec: 'Autodesk Revit RFA · BIM360', desc: 'Совместимость компоновочных чертежей' },
-  { title: 'Интерфейсы SCADA', spec: 'Modbus TCP · OPC UA · Profinet', desc: 'Прямая отдача телеметрии на ПЛК Siemens' },
+  { title: 'Интерфейсы SCADA', spec: 'Modbus TCP · OPC UA · Profinet', desc: 'Отдача телеметрии на ПЛК Siemens' },
   { title: 'Синхронизация с ERP', spec: 'SAP · 1C Enterprise API', desc: 'Автоматическая синхронизация регламентных данных' },
   { title: 'Облачная телеметрия', spec: 'MQTT · HTTPS Encrypted', desc: 'Непрерывная передача данных в диагностический центр ESP' }
 ]
@@ -118,6 +120,11 @@ useReveal(root)
 .pt-idx { font-size: 14px; font-weight: 600; letter-spacing: -0.016em; color: #8A8A8A; font-variant-numeric: tabular-nums; }
 .pt-h { margin-top: auto; padding-top: 40px; font-size: clamp(24px, 2.2vw, 28px); line-height: 1.14; font-weight: 600; letter-spacing: 0.007em; color: var(--dj-ink); }
 .pt-text { margin-top: 8px; font-size: 17px; line-height: 1.47; letter-spacing: -0.022em; color: #5E5E5E; }
+.pt-blue { background: #002366; color: #fff; }
+.pt-blue .dj-eyebrow, .pt-blue .dj-h2, .pt-blue .dj-lede { color: #fff; }
+.pt-blue .pt-std { background: rgba(255, 255, 255, .08); }
+.pt-blue .pt-spec { color: rgba(255, 255, 255, .7); }
+.pt-blue .pt-std-text { color: #fff; }
 .pt-title { margin-top: 10px; }
 .pt-lede { max-width: 40rem; margin-top: 16px; }
 .pt-std { display: flex; flex-direction: column; gap: 10px; padding: 32px 28px; border-radius: var(--r-lg); background: #1A1A1A; }

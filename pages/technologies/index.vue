@@ -16,15 +16,20 @@
     <AppleSubBar
       title="Технологии"
       :links="[
-        { label: 'Стадии очистки', href: '#stages' },
+        { label: 'USBF', href: '#usbf' },
+        { label: '6 стадий', href: '#stages' },
         { label: 'Цифровые инструменты', href: '#digital' },
         { label: 'Демо', href: '#demo' },
-        { label: 'Замкнутый цикл', href: '#eco' }
+        { label: 'Замкнутый цикл', href: '#eco' },
+        { label: 'Автоматизация', href: '#automation' }
       ]"
       :cta="{ label: 'Обсудить проект', to: '/contacts#contact-form' }"
     />
 
-    <!-- 3. Стадии очистки: липкий кадр, справа сменяются главы -->
+    <!-- 2. USBF простым языком: разрез сооружения с водой и точки-пояснения -->
+    <UsbfExplainer />
+
+    <!-- 3. Шесть стадий очистки USBF: липкий кадр, справа сменяются главы -->
     <section id="stages" class="tx-anchor ax-sec ax-white" aria-labelledby="stages-h">
       <div class="ax-wrap ax-head dj-reveal">
         <span class="ax-eyebrow">Процесс очистки</span>
@@ -35,14 +40,14 @@
     </section>
 
     <!-- 6. Цифровые инструменты: блок сравнения трёх платформ -->
-    <section id="digital" class="tx-anchor ax-sec ax-dark" aria-labelledby="digital-h">
+    <section id="digital" class="tx-anchor ax-sec tx-digital" aria-labelledby="digital-h">
       <div class="ax-wrap ax-head ax-head--center dj-reveal">
         <span class="ax-eyebrow">Цифровые инструменты</span>
         <h2 id="digital-h" class="ax-h2">Центр инжиниринга</h2>
         <p class="ax-lede">Три технологические платформы, которые делают ESP точнее, быстрее и предсказуемее</p>
       </div>
       <span v-for="tool in digitalTools" :id="tool.id" :key="tool.id" class="tx-anchor tx-ghost" />
-      <TechTwinCards :items="digitalColumns" tone="dark" />
+      <TechTwinCards :items="digitalColumns" tone="light" />
     </section>
 
     <!-- 7. Интерактивное облако точек -->
@@ -78,9 +83,6 @@
       </div>
     </section>
 
-    <!-- USBF простым языком: разрез сооружения с водой и точки-пояснения -->
-    <UsbfExplainer />
-
     <!-- 8. Замкнутый водный цикл: бенто цифр и шагов -->
     <section id="eco" class="tx-anchor ax-sec ax-light" aria-labelledby="eco-h">
       <div class="ax-wrap ax-head dj-reveal">
@@ -93,6 +95,23 @@
       <TechEcoLoop :stat="ecoStat" :steps="cycleSteps" />
     </section>
 
+    <!-- Автоматизация, мониторинг и цифровые двойники; видео сдачи с комиссией в проекте пока нет — кадр пусконаладки -->
+    <section id="automation" class="tx-anchor ax-sec ax-white tx-auto" aria-labelledby="auto-h">
+      <div class="ax-wrap tx-auto__grid">
+        <div class="dj-reveal">
+          <span class="ax-eyebrow">Автоматизация</span>
+          <h2 id="auto-h" class="ax-h2">Автоматизация, мониторинг и цифровые двойники</h2>
+          <p class="ax-lede">
+            Датчики качества воды, расхода и давления передают данные в SCADA в реальном времени. Диспетчер видит станцию 24/7 на дашборде, а цифровой двойник помогает прогнозировать работу оборудования и обучать персонал без риска для него.
+          </p>
+          <div class="ax-actions">
+            <NuxtLink to="/services/start" class="ax-link">Пусконаладка и сдача в эксплуатацию</NuxtLink>
+          </div>
+        </div>
+        <img class="tx-auto__img dj-reveal" src="/images/home/covers/commissioning-hmi.webp" alt="Пусконаладка очистных сооружений: мнемосхема SCADA и сдача объекта в эксплуатацию" loading="lazy" decoding="async" />
+      </div>
+    </section>
+
     <!-- 9. Финальный призыв (единый для всех страниц) -->
     <AppleCta title="Готовы обсудить технологическую задачу?" lede="Главный инженер ESP проанализирует вашу систему и предложит решение." />
   </div>
@@ -101,6 +120,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useReveal } from '~/composables/useReveal'
+import { usbfStages } from '~/composables/useSiteNav'
 
 definePageMeta({ layout: 'default' })
 
@@ -116,7 +136,7 @@ useHead({
   meta: [
     {
       name: 'description',
-      content: 'Технологический стек ESP: LiDAR-сканирование, 3D/BIM проектирование, IoT-мониторинг. 4 стадии очистки воды: механика, биология, физхимия, УФ. Цифровые двойники объектов.'
+      content: 'Технологический стек ESP: LiDAR-сканирование, 3D/BIM проектирование, IoT-мониторинг. Технология USBF: 6 стадий очистки воды. Цифровые двойники объектов.'
     },
     { property: 'og:title', content: 'Технологии ESP | LiDAR, BIM, IoT и 4 стадии очистки' },
     { property: 'og:description', content: 'Лазерное сканирование, 3D/BIM проектирование, цифровые двойники и полный технологический цикл очистки воды.' },
@@ -126,18 +146,6 @@ useHead({
 })
 
 // ===== Контент (ТЗ) =====
-const waterStages = [
-  { title: 'Механическая фильтрация', desc: 'Удаление крупных взвешенных частиц, песка, мусора. Решётки, песколовки, первичные отстойники.', result: 'Удаление ≥90% взвеси', slug: 'mechanical-filtration', image: '/images/technologies/stage/mechanical-filtration.webp' },
-  { title: 'Биологическая очистка', desc: 'Активный ил разрушает органические соединения. Аэротенки, биореакторы, системы нитри-денитрификации.', result: 'БПК снижается до 10 мг/л', slug: 'biological-treatment', image: '/images/technologies/stage/biological-treatment.webp' },
-  { title: 'Физико-химическая', desc: 'Флотация, коагуляция, реагентное осаждение фосфора и тяжёлых металлов. Флотаторы серии ESP-ФЛ.', result: 'Фосфор < 0,5 мг/л', slug: 'physiochemical-methods', image: '/images/technologies/stage/physiochemical-methods.webp' },
-  { title: 'УФ-обеззараживание', desc: 'Финишное обеззараживание без хлора. Установки серии ESP-УФ.', result: 'Обеззараживание 99,99%', slug: 'uv-disinfection', image: '/images/technologies/stage/uv-disinfection.webp' }
-]
-
-const stageDeepDive = waterStages.map((s) => ({
-  title: s.title,
-  description: `${s.desc} Результат: ${s.result}.`
-}))
-
 // Графика цифрового двойника ESP (public/images/digital-twin): только прямоугольные сооружения
 const digitalTools = [
   {
@@ -174,12 +182,11 @@ const cycleSteps = [
 const ecoStat = { value: 98, label: 'Коэффициент рециркуляции воды', text: 'Автоматизированный замкнутый цикл сводит сброс сточных вод в природные водоёмы практически к нулю.' }
 
 // ===== Раскладка контента по блокам страницы продукта apple.com =====
-const stageChapters = waterStages.map((st, i) => ({
+const stageChapters = usbfStages.map((st) => ({
   title: st.title,
-  text: stageDeepDive[i].description.replace(/ Результат:.*$/, ''),
-  chip: st.result,
-  image: st.image,
-  to: `/technologies/${st.slug}`
+  text: st.text,
+  image: st.cover,
+  to: st.to
 }))
 const digitalColumns = digitalTools.map((t, i) => ({
   kicker: String(i + 1).padStart(2, '0'),
@@ -206,6 +213,14 @@ const jump = (href) => {
 .tx { overflow-x: clip; background: #fff; }
 .tx-anchor { scroll-margin-top: 116px; }
 .tx-ghost { display: block; height: 0; }
+
+/* Цифровые инструменты: светлый фон, белые карточки */
+.tx-digital { background: #f0f2f5; color: #1A1A1A; }
+.tx-digital .ax-h2 { color: #1A1A1A; }
+.tx-digital .ax-eyebrow, .tx-digital .ax-lede { color: #4A4A4A; }
+.tx-auto__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.tx-auto__img { width: 100%; height: auto; border-radius: var(--r-lg); box-shadow: var(--sh-2); }
+@media (max-width: 734px) { .tx-auto__grid { grid-template-columns: 1fr; } }
 
 #stages { padding-top: clamp(56px, 7vw, 100px); }
 

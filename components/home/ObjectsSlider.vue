@@ -55,7 +55,7 @@
         <div :key="cur" class="os-copy__in">
           <template v-if="slide.intro">
             <span class="os-eyebrow os-eyebrow--flag">
-              <svg class="os-flag" viewBox="0 0 30 15" aria-hidden="true"><rect width="30" height="10" fill="#c8313e" /><rect y="10" width="30" height="5" fill="#006039" /><rect width="4" height="15" fill="#fff" /><path d="M0.5 1.5h3M0.5 4h3M0.5 6.5h3M0.5 9h3M0.5 11.5h3M0.5 14h3" stroke="#c8313e" stroke-width="1.1" /></svg>
+              <svg class="os-flag" viewBox="0 0 30 15" aria-hidden="true"><rect width="30" height="10" fill="#e4002b" /><rect y="10" width="30" height="5" fill="#00a651" /><rect width="4" height="15" fill="#fff" /><path d="M0.5 1.5h3M0.5 4h3M0.5 6.5h3M0.5 9h3M0.5 11.5h3M0.5 14h3" stroke="#e4002b" stroke-width="1.1" /></svg>
               <span class="os-eyebrow__t"><span>{{ eyebrowParts(slide.eyebrow)[0] }}</span> <span>{{ eyebrowParts(slide.eyebrow)[1] }}</span></span>
             </span>
             <component :is="headingTag" class="os-title">{{ slide.title }}</component>
@@ -77,16 +77,6 @@
 
     <button class="os-arrow os-arrow--l" aria-label="Предыдущий объект" @click="go(cur - 1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7" /></svg></button>
     <button class="os-arrow os-arrow--r" aria-label="Следующий объект" @click="go(cur + 1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7" /></svg></button>
-
-    <!-- Соседние объекты, как DJI Air 3S / Mavic 3 Pro слева внизу -->
-    <ol class="os-list" aria-label="Объекты">
-      <li v-for="k in [-1, 0, 1]" :key="k" :class="{ 'is-cur': k === 0 }">
-        <button @click="go(cur + k)">
-          <i v-if="k === 0" class="os-list__bar"><i :style="{ transform: `scaleY(${progress})` }" /></i>
-          {{ items[wrap(cur + k)]?.short }}
-        </button>
-      </li>
-    </ol>
 
     <!-- Пагинация: какой объект из скольких + сегменты, активный заполняется по ходу ролика -->
     <div class="os-pager" role="group" aria-label="Пагинация объектов">
@@ -249,7 +239,7 @@ video.os-layer { transform: none; transition: opacity 1.1s ease; }
 .os-copy { position: absolute; inset: calc(var(--dj-header-h) + clamp(28px, 7vh, 72px)) 0 auto 0; display: flex; justify-content: center; padding: 0 24px; text-align: center; }
 .os-copy__in { display: flex; flex-direction: column; align-items: center; max-width: 980px; }
 .os-eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: var(--t-eyebrow); font-weight: 600; letter-spacing: 0.011em; color: rgba(255, 255, 255, 0.86); }
-.os-flag { width: 26px; height: 13px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.os-flag { width: 30px; height: 15px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9), 0 2px 8px rgba(0, 0, 0, 0.35); filter: saturate(1.25) brightness(1.08); }
 .os-title { margin-top: 8px; font-size: clamp(40px, 5.6vw, 80px); line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; color: #fff; text-wrap: balance; }
 .os-desc { margin-top: 12px; max-width: 640px; font-size: clamp(19px, 2.2vw, 28px); line-height: 1.14286; font-weight: 400; letter-spacing: 0.007em; color: #fff; text-wrap: balance; }
 /* Акцент — масштаб объекта */
@@ -284,7 +274,7 @@ video.os-layer { transform: none; transition: opacity 1.1s ease; }
 .os-list__bar i { position: absolute; inset: 0; background: #fff; transform-origin: top; }
 
 /* Пагинация */
-.os-pager { position: absolute; right: clamp(16px, 3vw, 40px); bottom: calc(clamp(24px, 5vh, 52px) + 108px); display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
+.os-pager { position: absolute; left: clamp(20px, 7vw, 130px); bottom: clamp(28px, 6vh, 64px); display: flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
 .os-pager__n b { color: #fff; font-weight: 600; }
 .os-pager__segs { display: flex; gap: 6px; }
 .os-pager__segs button { position: relative; width: 16px; height: 16px; padding: 0; }
