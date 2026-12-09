@@ -54,7 +54,7 @@ const IMAGES = {
   'design-of-engineering-networks': ['/images/services/networks-desk.webp'],
   'designing-of-treatment-facilities': ['/images/services/treatment-screen.webp'],
   design: ['/images/services/design-team-top.webp?v=2'],
-  production: ['/images/menu/production.webp'],
+  production: ['/images/contacts/dept-production-hall.webp'],
   installation: ['/images/projects/rechitsa/build/stroyka-03.webp'],
   start: ['/images/services/start-blue.webp'],
   service: ['/images/services/start-black.webp'],

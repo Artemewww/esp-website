@@ -207,7 +207,7 @@ const IMAGES = {
   design: '/images/services/idea-table.webp', // глава «Проектирование»
   lab: '/images/technologies/cards/biological-treatment.webp', // глава «Собственная лаборатория»: пока кадр биологической очистки
   production: '/images/about/press-brake-closeup.webp', // глава «Производственная база»
-  usbf: '/images/home/covers/usbf-cutaway.webp', // глава «Технология USBF»: разрез блока USBF (сгенерировано по правке владельца)
+  usbf: '/images/home/covers/usbf-cutaway.webp?v=2', // глава «Технология USBF»: разрез блока USBF (сгенерировано по правке владельца)
   qualitySign: '/images/quality-sign-etalon-a.webp', // знак «Эталон качества» целиком, с прозрачным фоном
   // Пути картинок только через привязку :src — статичный src="/images/…" в шаблоне
   // давал hydration mismatch (клиент собирал «/&/images/…» → 404, пустое место в «Собственном цехе»)

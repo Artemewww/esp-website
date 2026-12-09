@@ -425,7 +425,9 @@ const overrideDefaults = equipmentList.map(e => ({ slug: e.slug, name: e.name, p
 
 export const useEquipment = () => {
   const overrides = useEditableList('equipment', overrideDefaults)
-  const equipment = computed(() => applyOverrides(overrides.value))
+  // Бытовые станции для дома сняты с каталога по правке заказчика (08.12): страница остаётся для старых ссылок
+  const HIDDEN = ['miniklar-mikroklar']
+  const equipment = computed(() => applyOverrides(overrides.value).filter(e => !HIDDEN.includes(e.slug)))
   const getBySlug = (slug) => equipment.value.find(e => e.slug === slug) || equipmentList.find(e => e.slug === slug)
   return { equipment, equipmentList, getBySlug }
 }

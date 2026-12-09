@@ -79,7 +79,7 @@ const channels = [
 .cm-ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; margin-bottom: 12px; border-radius: 50%; background: var(--c); color: #fff; }
 .cm-btn--phone { background: #002366; color: #fff; }
 .cm-btn--phone .cm-ico { background: #fff; color: #002366; }
-.cm-btn--phone small { color: rgba(255, 255, 255, 0.85); font-size: 15px; font-weight: 600; }
+.cm-btn.cm-btn--phone small { color: #fff; font-size: 15px; font-weight: 600; white-space: nowrap; overflow-wrap: normal; }
 .cm-btn--phone b { font-size: 19px; }
 .cm-btn--telegram .cm-ico, .cm-btn--whatsapp .cm-ico { background: transparent; color: var(--c); }
 .cm-ico svg { display: block; width: 24px; height: 24px; }

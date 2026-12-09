@@ -108,7 +108,7 @@ const tabs = [
 // computed: статьи приходят из useFetch позже setup — иначе сервер рендерит fallback,
 // клиент — данные из payload (hydration mismatch).
 const searchIndex = computed(() => [
-  ...equipmentList.map(e => ({
+  ...equipmentList.filter(e => e.slug !== 'miniklar-mikroklar').map(e => ({
     type: 'equipment',
     title: e.name,
     desc: e.desc,

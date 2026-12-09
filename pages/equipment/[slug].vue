@@ -350,7 +350,8 @@ const splits = computed(() => {
 const VIEWS = [['front', 'Вид спереди'], ['side', 'Вид сбоку'], ['top', 'Вид сверху']]
 const details = computed(() => {
   const p = product.value
-  if (!p) return []
+  // Светлая страница микрофильтров: тёмные студийные рендеры под текстом убраны (правка 08.12)
+  if (!p || isLight.value) return []
   const out = VIEWS.map(([v, caption]) => ({ src: shot(p.slug, v), caption, alt: `${p.name}. ${caption}` })).filter(ok)
   return out.length >= 2 ? out : []
 })
