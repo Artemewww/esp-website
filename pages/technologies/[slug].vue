@@ -155,7 +155,7 @@ const relatedEquipment = computed(() => {
 const STAGE_KW = {
   'biological-treatment': /биолог|аэротенк|активн/i,
   'physiochemical-methods': /флотац|физико|реагент/i,
-  'uv-disinfection': /УФ|ультрафиол/i,
+  'uv-disinfection': /обеззараж|УФ|ультрафиол/i,
   'mechanical-filtration': /механическ|решётк|решетк|пескол/i
 }
 const pjAll = Array.isArray(projectsJson) ? projectsJson : Object.values(projectsJson).find(Array.isArray) || []

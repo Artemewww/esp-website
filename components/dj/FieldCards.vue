@@ -24,10 +24,10 @@ import { solutions } from '~/composables/useSiteNav'
 // обложка по slug отрасли (пусто — берётся cover из useSiteNav)
 const FIELD_COVERS = {
   vodokanaly: '/images/solutions/cover/vodokanaly.webp',
-  ptitsefabriki: '/images/solutions/cover/agrokompleksy.webp',
-  myasokombinaty: '/videos/objects/vitkonprodukt-v2.jpg',
+  ptitsefabriki: '/images/solutions/cover/ptitsefabriki.webp',
+  myasokombinaty: '/images/solutions/cover/myasokombinaty.webp',
   'molochnye-zavody': '/images/solutions/cover/pishchevaya-promyshlennost.webp',
-  'chastnye-i-kommercheskie': '/images/solutions/cover/chastnye-i-kommercheskie.webp'
+  'chastnye-i-kommercheskie': '/images/solutions/cover/kommercheskie.webp'
 }
 </script>
 

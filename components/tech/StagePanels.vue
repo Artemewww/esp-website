@@ -13,6 +13,8 @@
       @focus="open = i"
     >
       <img :srcset="srcset(s.image)" sizes="(max-width: 734px) 100vw, 33vw" :src="s.image" :alt="s.title" loading="lazy" decoding="async" />
+      <!-- Реальная съёмка стадии на объектах ESP: играет только раскрытая панель -->
+      <video v-if="s.video" :ref="(el) => (vids[i] = el)" class="tp-pn__v" :class="{ 'is-on': open === i }" :poster="s.image" muted loop playsinline preload="none" aria-hidden="true" />
       <span class="tp-pn__shade" />
       <!-- Биологическая стадия ESP — это технология USBF: отмечаем наклейкой -->
       <UsbfSticker v-if="String(s.to || '').includes('biological-treatment')" kind="main" :tilt="8" :size="0.56" class="usbf-on-card" />
@@ -29,10 +31,27 @@
 
 <script setup>
 import { srcset } from '~/composables/useSrcset'
-import { ref } from 'vue'
+import { ref, watch, onMounted } from 'vue'
 
-defineProps({ items: { type: Array, required: true } })
+const props = defineProps({ items: { type: Array, required: true } })
 const open = ref(0)
+const vids = []
+let calm = true
+const sync = () => {
+  if (calm) return
+  vids.forEach((v, i) => {
+    if (!v) return
+    if (i === open.value) {
+      if (!v.src) v.src = props.items[i].video
+      v.play().catch(() => {})
+    } else v.pause()
+  })
+}
+onMounted(() => {
+  calm = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(max-width: 900px)').matches
+  sync()
+})
+watch(open, sync)
 </script>
 
 <style scoped>
@@ -41,6 +60,8 @@ const open = ref(0)
 .tp-pn.is-open { flex-grow: 2.6; }
 .tp-pn img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
 .tp-pn.is-open img { transform: scale(1); }
+.tp-pn__v { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s ease; }
+.tp-pn__v.is-on { opacity: 1; }
 .tp-pn__shade { position: absolute; inset: 0; z-index: -1; background: var(--scrim-b); }
 .tp-pn__num { position: absolute; top: 20px; left: 22px; font-size: 15px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); }
 .tp-pn__text { position: absolute; left: 22px; right: 70px; bottom: 22px; display: grid; justify-items: start; gap: 6px; }

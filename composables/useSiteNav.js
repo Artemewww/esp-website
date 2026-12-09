@@ -24,11 +24,12 @@ export const solutions = [
   },
   {
     slug: 'ptitsefabriki',
+    agro: true,
     banner: '/videos/objects/vitebsk-broiler-v2.jpg',
     title: 'Птицефабрики',
     short: 'Стоки убойных цехов и площадок',
     lede: 'Очистные сооружения птицефабрик: стоки убойных цехов, цехов переработки и площадок выращивания. Решения для убоя КРС и свиней, производства мясокостной муки и колбасных цехов.',
-    cover: '/images/solutions/cover/agrokompleksy.webp',
+    cover: '/images/solutions/cover/ptitsefabriki.webp',
     video: '/videos/objects/vitebsk-broiler-v2.mp4',
     categories: [],
     only: ['vitebsk-broiler'],
@@ -36,11 +37,12 @@ export const solutions = [
   },
   {
     slug: 'myasokombinaty',
+    agro: true,
     banner: '/videos/objects/vitkonprodukt-v2.jpg',
     title: 'Мясокомбинаты',
     short: 'Убой КРС и свиней, колбасные цеха',
     lede: 'Очистка высококонцентрированных стоков мясокомбинатов: убой КРС и свиней, мясокостная мука, колбасные цеха. Физико-химическая и последующая биологическая очистка.',
-    cover: '/images/solutions/cover/pishchevaya-promyshlennost.webp',
+    cover: '/images/solutions/cover/myasokombinaty.webp',
     video: '/videos/objects/vitkonprodukt-v2.mp4',
     categories: [],
     only: ['vitkonprodukt', 'agrokombinat-snov'],
@@ -48,6 +50,7 @@ export const solutions = [
   },
   {
     slug: 'molochnye-zavody',
+    agro: true,
     banner: '/videos/objects/postavy-dairy-v2.jpg',
     title: 'Молочные заводы',
     short: 'Стоки молочных и сыродельных производств',
@@ -63,12 +66,15 @@ export const solutions = [
     title: 'Коммерческие объекты',
     short: 'Базы отдыха, санатории, посёлки',
     lede: 'Модульные очистные сооружения производительностью до 500 м³/сут для баз отдыха, санаториев и посёлков — как в санаториях «Боровое» и «Сосны», посёлках Годылёво и Овсянка.',
-    cover: '/images/solutions/cover/chastnye-i-kommercheskie.webp',
+    cover: '/images/solutions/cover/kommercheskie.webp',
     categories: [],
     only: ['godylevo'],
     equipment: ['bc-local-treatment', 'bs-bio-station', 'kns-kvatro', 'polypropylene-tanks', 'microfilters-sand-traps', 'aeration-systems']
   }
 ]
+
+// Агропромышленный комплекс целиком (правка 08.12): МЭЗ — не отдельной отраслью, а в контексте АПК
+export const agroNote = 'ESP работает со всем агропромышленным комплексом: птицефабрики, мясокомбинаты и убойные цеха, молочные заводы, а также очистные сооружения маслоэкстракционного завода в Сморгони (2016).'
 
 // Сколько объектов ESP в каждой нише — по реестру реализованных объектов (registry.json).
 // Ниша определяется по заказчику и сооружению: пищевые → агро → ЖКХ, остальное — коммерческие.
@@ -122,7 +128,7 @@ const RENDERED = ['flotation-units', 'microfilters-sand-traps', 'polymer-dosing-
 export const renderedEquipment = RENDERED.map((slug) => equipment.find((e) => e.slug === slug)).filter(Boolean)
 
 // Иконки мега-меню: предметы на белом без рамок (как у «Технологий»)
-const SOL_ICON = { vodokanaly: '/images/menu/sol-water.webp?v=3', ptitsefabriki: '/images/menu/sol-agro.webp?v=3', myasokombinaty: '/images/menu/sol-food.webp?v=3', 'molochnye-zavody': '/images/menu/sol-food.webp?v=3', 'chastnye-i-kommercheskie': '/images/menu/sol-home.webp?v=3' }
+const SOL_ICON = { vodokanaly: '/images/menu/sol-water.webp?v=3', ptitsefabriki: '/images/menu/sol-poultry.webp', myasokombinaty: '/images/menu/sol-meat.webp', 'molochnye-zavody': '/images/menu/sol-dairy.webp', 'chastnye-i-kommercheskie': '/images/menu/sol-resort.webp' }
 
 export const nav = [
   {
@@ -169,11 +175,11 @@ export const nav = [
     match: ['/about', '/career', '/partners'],
     items: [
       { title: 'О компании', sub: '28 лет в очистке воды', to: '/about', img: '/images/home/trust/usbf.webp' },
-      { title: 'Карьера', sub: 'Вакансии и условия', to: '/career', img: '/images/menu/career.webp?v=3' },
-      { title: 'Отзывы', sub: 'Письма заказчиков', to: '/about/reviews', img: '/images/menu/reviews.webp?v=3' },
-      { title: 'Сертификаты', sub: 'Качество и соответствие', to: '/about/certifications', img: '/images/menu/certs.webp?v=3' },
-      { title: 'Документация', sub: 'Нормативы и паспорта', to: '/about/documentation', img: '/images/menu/docs.webp?v=3' },
-      { title: 'Партнёры', sub: 'С кем мы работаем', to: '/partners', img: '/images/home/trust/flange.webp' }
+      { title: 'Карьера', sub: 'Вакансии и условия', to: '/career', img: '/images/menu/career.webp?v=4' },
+      { title: 'Отзывы', sub: 'Письма заказчиков', to: '/about/reviews', img: '/images/menu/reviews.webp?v=4' },
+      { title: 'Сертификаты', sub: 'Качество и соответствие', to: '/about/certifications', img: '/images/menu/certs.webp?v=4' },
+      { title: 'Документация', sub: 'Нормативы и паспорта', to: '/about/documentation', img: '/images/menu/docs.webp?v=4' },
+      { title: 'Партнёры', sub: 'С кем мы работаем', to: '/partners', img: '/images/menu/partners-hands.webp' }
     ],
     links: [
       { title: 'О компании', to: '/about' },

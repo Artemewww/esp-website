@@ -8,6 +8,7 @@
       <div class="sl-hero__img"><img :src="sol.banner || sol.cover" :alt="sol.title" fetchpriority="high" /></div>
       <div class="sl-hero__copy">
         <p class="sl-hero__lede">{{ sol.lede }}</p>
+        <p v-if="sol.agro" class="sl-hero__agro">{{ agroNote }}</p>
         <a v-if="items.length" href="#objects" class="sl-hero__link" @click.prevent="jump('#objects')">Реализованные объекты ›</a>
       </div>
     </section>
@@ -19,6 +20,15 @@
         <div class="ax-actions"><NuxtLink to="/technologies" class="ax-link">О технологии</NuxtLink></div>
       </div>
       <AppleWhy :items="techCards" />
+    </section>
+
+    <!-- Оборудование сразу под технологией (правка 08.12): ряд карточек, изделие выходит за верх карточки -->
+    <section v-if="eq.length" id="equipment" class="sl-eq sl-anchor" aria-labelledby="sl-eq-h">
+      <div class="ax-wrap ax-head dj-reveal">
+        <h2 id="sl-eq-h" class="ax-h2">Оборудование</h2>
+        <div class="ax-actions"><NuxtLink to="/equipment" class="ax-link">Весь каталог</NuxtLink></div>
+      </div>
+      <EquipNovRow class="sl-eq__row" :items="eq" bare />
     </section>
 
     <!-- Реализованные объекты: галерея «Главное» с паузой и стрелками -->
@@ -44,15 +54,6 @@
       </div>
     </section>
 
-    <!-- Оборудование: «Рассмотрите ближе» -->
-    <!-- Оборудование: ряд карточек DJI Store — изделие выходит за верх карточки -->
-    <section v-if="eq.length" id="equipment" class="sl-eq sl-anchor" aria-labelledby="sl-eq-h">
-      <div class="ax-wrap ax-head dj-reveal">
-        <h2 id="sl-eq-h" class="ax-h2">Оборудование</h2>
-        <div class="ax-actions"><NuxtLink to="/equipment" class="ax-link">Весь каталог</NuxtLink></div>
-      </div>
-      <EquipNovRow class="sl-eq__row" :items="eq" bare />
-    </section>
 
     <!-- Связаться -->
     <div id="contact" class="sl-anchor">
@@ -79,7 +80,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { solutions, solutionProjects, solutionObjectCount, solutionEquipment, technologies, usbfStages, contacts } from '~/composables/useSiteNav'
+import { solutions, solutionProjects, solutionObjectCount, solutionEquipment, technologies, usbfStages, contacts, agroNote } from '~/composables/useSiteNav'
 import { technologiesList } from '~/composables/useTechnologies'
 import { useReveal } from '~/composables/useReveal'
 
@@ -102,9 +103,9 @@ const tech = technologies.map((t) => ({
 }))
 
 const subLinks = computed(() => [
-  items.length && { href: '#objects', label: 'Объекты' },
-  eq.length && { href: '#equipment', label: 'Оборудование' },
   { href: '#tech', label: 'Технологии' },
+  eq.length && { href: '#equipment', label: 'Оборудование' },
+  items.length && { href: '#objects', label: 'Объекты' },
 ].filter(Boolean))
 
 // ===== Раскладка по блокам страницы продукта apple.com =====
@@ -163,12 +164,15 @@ useSchemaOrg([
 .sl-hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 22px; }
 .sl-hero__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: var(--r-pill); font-size: 17px; color: #fff; background: #002366; transition: background-color 0.25s ease; }
 .sl-hero__btn:hover { background: #002366; }
+.sl-hero__agro { margin: -4px 0 0; max-width: 720px; font-size: 17px; line-height: 1.5; color: #6e6e73; text-wrap: pretty; }
 .sl-hero__link { font-size: 17px; color: #002366; }
 .sl-hero__link:hover { text-decoration: underline; }
 @media (max-width: 834px) { .sl-hero__copy { grid-template-columns: 1fr; } .sl-hero__img { height: 62vw; min-height: 260px; } }
 @media (prefers-reduced-motion: reduce) { .sl-hero__img img { animation: none; } }
 .sl-eq { padding-top: clamp(48px, 8vw, 120px); background: #EDEDED; }
 .sl-eq { padding-bottom: clamp(40px, 5vw, 64px); }
+/* Объекты идут сразу за серым блоком оборудования — белый фон, чтобы секции не сливались */
+#objects :deep(.hl--light) { background: #fff; }
 .sl { background: #fff; }
 .sl-anchor { scroll-margin-top: 108px; }
 .sl :deep(.dsn-title) { min-width: 0; }

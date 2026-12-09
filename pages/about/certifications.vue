@@ -24,7 +24,7 @@
               <h2 class="ct-h">{{ cat.title }}</h2>
               <p class="ct-desc">{{ cat.desc }}</p>
             </div>
-            <span class="ct-num">{{ cat.items.length }} документов</span>
+            <span class="ct-num">{{ docsLabel(cat.items.length) }}</span>
           </summary>
           <div class="ct-grid">
             <button
@@ -60,6 +60,12 @@
 </template>
 
 <script setup>
+// «3 документа», «6 документов»: склонение по числу
+const docsLabel = (n) => {
+  const m10 = n % 10, m100 = n % 100
+  const w = m10 === 1 && m100 !== 11 ? 'документ' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'документа' : 'документов'
+  return `${n} ${w}`
+}
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useReveal } from '~/composables/useReveal'
 import { certificationCategories } from '~/composables/useCertifications'

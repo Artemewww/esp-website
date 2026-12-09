@@ -53,9 +53,9 @@ const TONES = 9
 const IMAGES = {
   'design-of-engineering-networks': ['/images/services/networks-desk.webp'],
   'designing-of-treatment-facilities': ['/images/services/treatment-screen.webp'],
-  design: ['/images/services/design-team-top.webp'],
+  design: ['/images/services/design-team-top.webp?v=2'],
   production: ['/images/menu/production.webp'],
-  installation: ['/videos/objects/rechitsa-v2.jpg'],
+  installation: ['/images/projects/rechitsa/build/stroyka-03.webp'],
   start: ['/images/services/start-blue.webp'],
   service: ['/images/services/start-black.webp'],
   repair: ['/images/real4k/aerial-aerotank.webp'],

@@ -59,7 +59,9 @@
               <div class="tw-step-desc" :aria-hidden="active !== i">
                 <div class="tw-step-desc-in">
                   <p class="tw-step-text">{{ stage.text }}</p>
-                  <p class="tw-step-meta">{{ stage.meta.join(' · ') }}</p>
+                  <ul class="tw-step-meta tw-meta" aria-label="Ключевое">
+                    <li v-for="tag in stage.meta" :key="tag" class="tw-meta-item">{{ tag }}</li>
+                  </ul>
                 </div>
               </div>
             </li>
@@ -913,13 +915,12 @@ onUnmounted(() => {
     color: rgba(237, 237, 237, 0.66);
     text-wrap: pretty;
   }
+  /* Правка 08.12: теги этапа — кнопки с обводкой (как на старой главной), не строка через точку */
   .tw-step-meta {
-    margin: calc(-1 * clamp(0.15rem, 0.6svh, 0.45rem)) 0 clamp(0.35rem, 1.2svh, 0.8rem);
-    font-size: 0.75rem;
-    line-height: 1.33;
-    letter-spacing: 0;
-    color: rgba(237, 237, 237, 0.6);
+    margin: calc(-1 * clamp(0.15rem, 0.6svh, 0.45rem)) 0 clamp(0.45rem, 1.4svh, 0.9rem);
+    gap: 0.4rem;
   }
+  .tw-step-meta .tw-meta-item { padding: 0.42rem 0.95rem; font-size: 0.78rem; line-height: 1.2; }
 }
 /* Невысокий ноутбук: лид и строку тегов убираем, чтобы степпер влез целиком */
 @media (min-width: 1025px) and (max-height: 760px) {
@@ -1154,8 +1155,9 @@ onUnmounted(() => {
   .tw-meta-item {
     flex: 0 0 auto;
     white-space: nowrap;
-    font-size: 0.75rem;
-    padding: 0.28rem 0.55rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    padding: 0.4rem 0.72rem;
   }
   .tw-hotspot-card.is-right,
   .tw-hotspot-card.is-left {

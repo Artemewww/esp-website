@@ -3,11 +3,12 @@
     <!-- 1. Первый экран страницы продукта: огромный заголовок и кадр очистных -->
     <AppleHero
       eyebrow="Центр инжиниринга"
-      title="Технологии очистки сточных вод"
-      lede="4 стадии очистки воды — от механики до УФ-обеззараживания. LiDAR, 3D/BIM и IoT в каждом проекте ESP."
-      image="/images/technologies/hero.webp"
+      title="Технологии очистки сточных вод USBF"
+      lede="6 стадий очистки воды — от механической очистки до обеззараживания. LiDAR, 3D/BIM и IoT в каждом проекте ESP."
+      video="/videos/objects/rechitsa.mp4"
+      image="/videos/objects/rechitsa.jpg"
       sky
-      alt="Станция очистки сточных вод с прямоугольными аэротенками на рассвете"
+      alt="Очистные сооружения г. Речица после запуска: аэротенки заполнены водой"
     >
       <a href="#stages" class="ax-btn" @click.prevent="jump('#stages')">Стадии очистки</a>
       <a href="#demo" class="ax-link" @click.prevent="jump('#demo')">Интерактивная демонстрация</a>
@@ -33,7 +34,7 @@
     <section id="stages" class="tx-anchor ax-sec ax-white" aria-labelledby="stages-h">
       <div class="ax-wrap ax-head dj-reveal">
         <span class="ax-eyebrow">Процесс очистки</span>
-        <h2 id="stages-h" class="ax-h2">Стадии очистки воды</h2>
+        <h2 id="stages-h" class="ax-h2">Шесть стадий очистки воды</h2>
         <p class="ax-lede">Каждый этап спроектирован с учётом специфики объекта и закреплён «Эталоном ESP».</p>
       </div>
       <TechStagePanels :items="stageChapters" />
@@ -132,13 +133,13 @@ useReveal(root)
 const ogOrigin = useRuntimeConfig().public.ogOrigin
 
 useHead({
-  title: 'Технологии ESP | LiDAR, BIM, IoT и 4 стадии очистки воды',
+  title: 'Технологии очистки сточных вод USBF | 6 стадий очистки — ESP',
   meta: [
     {
       name: 'description',
       content: 'Технологический стек ESP: LiDAR-сканирование, 3D/BIM проектирование, IoT-мониторинг. Технология USBF: 6 стадий очистки воды. Цифровые двойники объектов.'
     },
-    { property: 'og:title', content: 'Технологии ESP | LiDAR, BIM, IoT и 4 стадии очистки' },
+    { property: 'og:title', content: 'Технологии очистки сточных вод USBF | 6 стадий очистки' },
     { property: 'og:description', content: 'Лазерное сканирование, 3D/BIM проектирование, цифровые двойники и полный технологический цикл очистки воды.' },
     { property: 'og:image', content: `${ogOrigin}/images/og-esp.png` }
   ],
@@ -179,13 +180,21 @@ const cycleSteps = [
   { title: 'Возврат', desc: 'Очищенная вода возвращается в оборот' },
   { title: 'Сбережение', desc: 'Снижение углеродного следа' }
 ]
-const ecoStat = { value: 98, label: 'Коэффициент рециркуляции воды', text: 'Автоматизированный замкнутый цикл сводит сброс сточных вод в природные водоёмы практически к нулю.' }
+const ecoStat = { value: 98, label: 'Коэффициент рециркуляции воды', text: 'Автоматизированный замкнутый цикл сводит сброс неочищенных сточных вод в природные водоёмы к нулю.' }
 
 // ===== Раскладка контента по блокам страницы продукта apple.com =====
+// Реальная съёмка стадий на объектах ESP (public/videos/work)
+const STAGE_VIDEO = {
+  '/technologies/mechanical-filtration': '/videos/work/stage-mechanical-filtration.mp4',
+  '/technologies/physiochemical-methods': '/videos/work/stage-physiochemical-methods.mp4',
+  '/technologies/biological-treatment': '/videos/work/stage-biological-treatment.mp4',
+  '/equipment/filter-press': '/videos/work/filter-press.mp4'
+}
 const stageChapters = usbfStages.map((st) => ({
   title: st.title,
   text: st.text,
   image: st.cover,
+  video: STAGE_VIDEO[st.to] || '',
   to: st.to
 }))
 const digitalColumns = digitalTools.map((t, i) => ({

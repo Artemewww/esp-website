@@ -11,21 +11,13 @@
     "quality": "",
     "isKey": true,
     "desc": "Биологическая очистка хозяйственно-бытовых и производственных сточных вод города с выпуском в реку Днепр. Год постройки — 2026.",
-    "video": "/videos/objects/rechitsa-v2.mp4",
-    "poster": "/videos/objects/rechitsa-v2.jpg",
+    "video": "/videos/objects/rechitsa.mp4",
+    "poster": "/videos/objects/rechitsa.jpg",
     "gallery": [
-      "/images/projects/rechitsa/a-01.webp",
-      "/images/projects/rechitsa/a-02.webp",
-      "/images/projects/rechitsa/a-03.webp",
-      "/images/projects/rechitsa/a-04.webp",
-      "/images/projects/rechitsa/a-05.webp",
-      "/images/projects/rechitsa/a-06.webp",
-      "/images/projects/rechitsa/a-07.webp",
-      "/images/projects/rechitsa/a-08.webp",
-      "/images/projects/rechitsa/a-09.webp",
-      "/images/projects/rechitsa/a-10.webp",
-      "/images/projects/rechitsa/a-11.webp",
-      "/images/projects/rechitsa/a-12.webp"
+      "/images/projects/rechitsa/build/gotovo-01.webp",
+      "/images/projects/rechitsa/build/gotovo-02.webp",
+      "/images/projects/rechitsa/build/gotovo-03.webp",
+      "/images/projects/rechitsa/build/gotovo-04.webp"
     ],
     "badge": "Гомельская область | 18 000 м³/сут",
     "tags": [

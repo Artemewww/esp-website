@@ -9,7 +9,7 @@
     <section class="pt-sec">
       <div class="dj-wrap">
         <h2 class="dj-h2 dj-center dj-reveal">Ключевые партнёры</h2>
-        <div class="pt-grid pt-grid--3">
+        <div class="pt-grid pt-grid--4">
           <article v-for="(p, i) in partners" :key="p.name" class="pt-card dj-reveal">
             <span class="pt-idx">0{{ i + 1 }}</span>
             <h3 class="pt-h">{{ p.name }}</h3>
@@ -24,7 +24,7 @@
         <div class="dj-center dj-reveal">
           <span class="dj-eyebrow">Интеграция</span>
           <h2 class="dj-h2 pt-title">Совместимость с BIM, SCADA, ERP и телеметрией</h2>
-          <p class="dj-lede pt-lede">Оборудование интегрируется с ERP- и SCADA-системами заказчика</p>
+          <p class="dj-lede pt-lede">Оборудование интегрируется с ERP- и SCADA-системами заказчика.</p>
         </div>
         <div class="pt-grid pt-grid--4">
           <article v-for="std in integrationStandards" :key="std.title" class="pt-std dj-reveal">
@@ -89,7 +89,7 @@ const partners = [
   { name: 'Nordic Hydro', desc: 'Поставка полых волокон для мембран' },
   { name: 'EcoTech', desc: 'Экологическая сертификация проектов' },
   { name: 'PureFlow', desc: 'Запорно-регулирующая арматура' },
-  { name: 'DJI', desc: 'LiDAR-съёмка' },
+  { name: 'DJI', desc: 'Лидарное сканирование (LiDAR)' },
   { name: 'Autodesk', desc: 'Программное обеспечение' }
 ]
 
