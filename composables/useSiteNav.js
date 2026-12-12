@@ -174,7 +174,7 @@ export const nav = [
     label: 'О компании', to: '/about', key: 'about',
     match: ['/about', '/career', '/partners'],
     items: [
-      { title: 'О компании', sub: '28 лет в очистке воды', to: '/about', img: '/images/home/trust/usbf.webp?v=2' },
+      { title: 'О компании', sub: '28 лет в очистке воды', to: '/about', img: '/images/home/trust/usbf.webp?v=3' },
       { title: 'Карьера', sub: 'Вакансии и условия', to: '/career', img: '/images/menu/career.webp?v=4' },
       { title: 'Отзывы', sub: 'Письма заказчиков', to: '/about/reviews', img: '/images/menu/reviews.webp?v=4' },
       { title: 'Сертификаты', sub: 'Качество и соответствие', to: '/about/certifications', img: '/images/menu/certs.webp?v=4' },

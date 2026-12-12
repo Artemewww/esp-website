@@ -11,11 +11,11 @@
         <div class="cr-files">
           <a href="/docs/rekvizity-ecoservisproekt.pdf" download class="cr-file">
             <span class="cr-file__ico cr-file__ico--pdf" aria-hidden="true">PDF</span>
-            <span><b>Скачать PDF</b><small>55 Кб</small></span>
+            <span><b>Скачать PDF</b><small>72 Кб</small></span>
           </a>
           <a href="/docs/rekvizity-ecoservisproekt.docx" download class="cr-file">
             <span class="cr-file__ico cr-file__ico--doc" aria-hidden="true">DOC</span>
-            <span><b>Скачать Word</b><small>4 Кб</small></span>
+            <span><b>Скачать Word</b><small>37 Кб</small></span>
           </a>
         </div>
       </div>

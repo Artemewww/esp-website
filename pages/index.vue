@@ -137,7 +137,7 @@ const countUp = () => {
 // ── Фото плиток — меняются только здесь
 // «Почему нам доверяют»: по порядку USBF, Инжиниринг, Производство, Ввод в эксплуатацию
 const TRUST_IMAGES = [
-  '/images/home/trust/usbf.webp',
+  '/images/home/trust/usbf.webp?v=3',
   '/images/home/trust/drawings.webp',
   '/images/home/trust/flange.webp',
   '/images/home/trust/helmet.webp'

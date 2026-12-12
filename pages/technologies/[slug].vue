@@ -203,7 +203,7 @@ const STEP_MEDIA = {
   ],
   'biological-treatment': [
     ST + 'biological-treatment-1.webp',
-    '/images/home/covers/usbf-cutaway.webp?v=2',
+    '/images/home/covers/usbf-cutaway.webp?v=3',
     '/images/technologies/stage/biological-treatment.webp',
     ST + 'biological-treatment-4.webp',
     ST + 'biological-treatment-5.webp'

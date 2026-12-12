@@ -1,0 +1,1 @@
+import{e as a,c as o,X as s,o as n}from"#entry";const i={__name:"pishchevaya-promyshlennost",async setup(r){let e,t;return[e,t]=a(()=>s("/solutions/myasokombinaty",{replace:!0})),await e,t(),(c,_)=>(n(),o("div"))}};export{i as default};
