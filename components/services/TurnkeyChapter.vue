@@ -112,62 +112,52 @@ onBeforeUnmount(() => io?.disconnect())
 .tk-step.is-on .tk-num { color: var(--dj-blue); }
 .tk-step.is-on .tk-title { color: var(--dj-ink); }
 
+/* Как главы «Одна система ESP» (about): фото на всю карточку, тёмный градиент, белый текст;
+   каждая следующая карточка прилипает и наезжает поверх предыдущей */
+.tk { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 1180px; }
+.tk-media { display: none; }
+.tk-list { display: grid; gap: 20px; padding: 0 0 8vh; }
+.tk-step {
+  position: sticky;
+  top: calc(var(--dj-header-h, 44px) + 12px + var(--i, 0) * 12px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  min-height: 420px;
+  padding: clamp(22px, 4vw, 48px);
+  border: 0;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: #0b1a2b;
+  color: #fff;
+  box-shadow: var(--sh-2);
+}
+.tk-step:first-child { border-top: 0; }
+.tk-step::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg, rgba(0, 8, 20, 0.9) 0%, rgba(0, 8, 20, 0.6) 50%, rgba(0, 8, 20, 0.1) 100%); pointer-events: none; }
+.tk-img { position: absolute; inset: 0; display: block; margin: 0; overflow: hidden; }
+.tk-img img { width: 100%; height: 100%; object-fit: cover; }
+.tk-img--contain { background: #fff; }
+.tk-img--contain img { object-fit: contain; padding: 6%; }
+.tk-step > :not(.tk-img) { position: relative; z-index: 1; max-width: 640px; }
+.tk-num { color: rgba(255, 255, 255, 0.78); }
+.tk-title { color: #fff; font-size: clamp(26px, 3vw, 40px); }
+.tk-desc { color: rgba(255, 255, 255, 0.92); }
+.tk-points li { color: rgba(255, 255, 255, 0.85); }
+.tk-points li::before { border-color: #fff; }
+.tk-more { color: #fff; align-self: flex-start; }
+.tk-step.is-on .tk-num { color: rgba(255, 255, 255, 0.78); }
+.tk-step.is-on .tk-title { color: #fff; }
 @media (max-width: 1023px) {
-  .tk { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 16px; }
-  .tk-media { display: none; }
-  .tk-list { padding: 0; display: grid; gap: 16px; }
-  .tk-step { min-height: 0; padding: 0 0 24px; border: 0; border-radius: var(--r-md); background: #fff; overflow: hidden; }
-  .tk-step > :not(.tk-img) { margin-left: 20px; margin-right: 20px; }
-  .tk-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #EDEDED; margin-bottom: 8px; }
-  .tk-img img { width: 100%; height: 100%; object-fit: cover; }
-  .tk-num { color: var(--dj-blue); }
-  .tk-title { color: var(--dj-ink); font-size: 24px; }
-  /* #20: карточки этапов наезжают друг на друга при прокрутке (sticky stack) */
-  .tk-list { gap: 20px; padding-bottom: 8px; }
-  .tk-step {
-    position: sticky;
-    top: calc(var(--dj-header-h, 44px) + 12px + var(--i, 0) * 10px);
-    box-shadow: var(--sh-2);
-  }
+  .tk { padding: 0 16px; }
 }
-@media (max-width: 767px) {
-  .tk-img { aspect-ratio: 16 / 10; }
-}
-
-/* Компьютер: карточки этапов наезжают друг на друга (как на телефоне и планшете) —
-   фото слева, текст справа, каждая следующая прилипает поверх предыдущей */
 @media (min-width: 1024px) {
-  .tk { grid-template-columns: minmax(0, 1fr); gap: 0; max-width: 1180px; }
-  .tk-media { display: none; }
-  .tk-list { display: grid; gap: 28px; padding: 0 0 12vh; }
+  .tk-list { gap: 28px; padding-bottom: 12vh; }
   .tk-step {
-    position: sticky;
     top: calc(var(--dj-header-h, 44px) + 24px + var(--i, 0) * 14px);
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr;
-    column-gap: clamp(32px, 4vw, 64px);
-    row-gap: 10px;
-    align-content: center;
-    min-height: min(560px, calc(100vh - var(--dj-header-h, 44px) - 120px));
-    padding: 0;
-    overflow: hidden;
-    border: 0;
+    min-height: min(540px, calc(100vh - var(--dj-header-h, 44px) - 120px));
     border-radius: var(--r-lg);
-    background: #fff;
-    box-shadow: var(--sh-2);
   }
-  /* Как главы «Одна система ESP»: фото во всю левую половину карточки, без отступов */
-  .tk-img { display: block; grid-column: 1; grid-row: 1 / -1; align-self: stretch; overflow: hidden; border-radius: 0; background: #EDEDED; }
-  .tk-img img { width: 100%; height: 100%; object-fit: cover; }
-  .tk-img--contain { background: #fff; }
-  .tk-img--contain img { object-fit: contain; padding: 6%; }
-  .tk-step > :not(.tk-img) { grid-column: 2; padding-right: clamp(28px, 4vw, 56px); }
-  .tk-step > .tk-num { padding-top: clamp(28px, 3vw, 44px); }
-  .tk-step > .tk-more { padding-bottom: clamp(28px, 3vw, 44px); }
-  .tk-num { color: var(--dj-blue); align-self: end; }
-  .tk-title { color: var(--dj-ink); }
-  .tk-more { align-self: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {

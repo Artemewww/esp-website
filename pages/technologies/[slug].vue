@@ -37,6 +37,9 @@
     </section>
 
     <!-- 4. Технические характеристики -->
+    <!-- USBF простым языком — только на странице биологической очистки -->
+    <UsbfExplainer v-if="tech.slug === 'biological-treatment'" />
+
     <section id="specs" class="ax-sec ts-anchor" aria-labelledby="specs-h">
       <div class="ax-wrap">
         <h2 id="specs-h" class="ax-h2 dj-reveal">Технические характеристики</h2>
@@ -152,7 +155,7 @@ const relatedEquipment = computed(() => {
 const STAGE_KW = {
   'biological-treatment': /биолог|аэротенк|активн/i,
   'physiochemical-methods': /флотац|физико|реагент/i,
-  'uv-disinfection': /УФ|ультрафиол/i,
+  'uv-disinfection': /обеззараж|УФ|ультрафиол/i,
   'mechanical-filtration': /механическ|решётк|решетк|пескол/i
 }
 const pjAll = Array.isArray(projectsJson) ? projectsJson : Object.values(projectsJson).find(Array.isArray) || []
@@ -200,7 +203,7 @@ const STEP_MEDIA = {
   ],
   'biological-treatment': [
     ST + 'biological-treatment-1.webp',
-    '/images/home/covers/usbf-cutaway.webp',
+    '/images/home/covers/usbf-cutaway.webp?v=3',
     '/images/technologies/stage/biological-treatment.webp',
     ST + 'biological-treatment-4.webp',
     ST + 'biological-treatment-5.webp'
@@ -271,7 +274,7 @@ useHead(() => ({
 .ts { overflow-x: clip; background: #fff; }
 .ts-anchor { scroll-margin-top: 116px; }
 .ts-crumbs { padding-top: 18px; font-size: 12px; }
-.ts-overview { padding: clamp(40px, 5vw, 72px) 0 clamp(80px, 10vw, 140px); }
+.ts-overview { padding: clamp(40px, 5vw, 72px) 0 clamp(52px, 10vw, 140px); }
 .ts-overview :deep(.bn-tile) { background: #EDEDED; }
 .ts-overview :deep(.bn--ink) { background: #002366 !important; }
 
@@ -299,7 +302,7 @@ useHead(() => ({
 
 @media (max-width: 734px) {
   .ts-specs div { grid-template-columns: 1fr; gap: 6px; }
-  .ax-h2 { overflow-wrap: break-word; hyphens: auto; }
+  .ax-h2 { overflow-wrap: break-word; hyphens: manual; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ts-modal-box { animation: none; }

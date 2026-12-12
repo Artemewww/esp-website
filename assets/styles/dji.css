@@ -4,6 +4,15 @@
    светлый футер. Типографика по шкале apple.com. Все классы с префиксом .dj-. */
 
 :root {
+  /* Шкала типографики Apple (единые токены; мобильные/планшетные значения — ниже в @media) */
+  --t-hero: 56px; --t-hero-lh: 1.07; --t-hero-ls: -0.005em;
+  --t-sec: 48px; --t-sec-lh: 1.08; --t-sec-ls: -0.003em;
+  --t-eyebrow: 21px; --t-eyebrow-lh: 1.19;
+  --t-intro: 21px; --t-intro-lh: 1.38;
+  --t-card: 21px; --t-card-lh: 1.19;
+  --t-body: 17px; --t-body-lh: 1.47;
+  --t-cap: 14px; --t-cap-lh: 1.43;
+  --t-foot: 12px;
   /* Палитра брендбука ESP (03.2): */
   --c-ink: #1A1A1A;
   --c-white: #FFFFFF;
@@ -71,18 +80,18 @@ h1, h2, h3, h4, h5, h6, button, [class*="-btn"],
 
 .dj-wrap { max-width: 1024px; margin: 0 auto; padding: 0 22px; }
 .dj-wrap--wide { max-width: 1440px; }
-.dj-sec { padding: clamp(64px, 9vw, 120px) 0; }
+.dj-sec { padding: clamp(48px, 9vw, 120px) 0; }
 .dj-sec--soft { background: var(--dj-soft); }
 .dj-sec--dark { background: #000; color: var(--dj-text-d); }
 .dj-sec--dark h2, .dj-sec--dark h3 { color: #EDEDED; }
 
 /* Шкала Apple: hero 80/84 · раздел 56/60 · подзаголовок 32/36 · eyebrow 21/25 · лид 21/29 */
-.dj-eyebrow { display: block; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.19048; font-weight: 600; letter-spacing: 0.011em; color: var(--dj-ink); }
+.dj-eyebrow { display: block; font-size: var(--t-eyebrow); line-height: var(--t-eyebrow-lh); font-weight: 600; letter-spacing: 0.011em; color: var(--dj-ink); }
 .dj-sec--dark .dj-eyebrow { color: #EDEDED; }
 .dj-h1 { font-size: clamp(48px, 6.2vw, 80px); line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; }
-.dj-h2 { font-size: clamp(32px, 4.4vw, 56px); line-height: 1.07143; font-weight: 600; letter-spacing: -0.005em; }
+.dj-h2 { font-size: var(--t-sec); line-height: var(--t-sec-lh); font-weight: 600; letter-spacing: var(--t-sec-ls); }
 .dj-h3 { font-size: clamp(24px, 2.6vw, 32px); line-height: 1.125; font-weight: 600; letter-spacing: 0.004em; }
-.dj-lede { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.381; letter-spacing: 0.011em; font-weight: 400; color: var(--dj-muted); }
+.dj-lede { font-size: var(--t-intro); line-height: var(--t-intro-lh); letter-spacing: 0.011em; font-weight: 400; color: var(--dj-muted); }
 .dj-sec--dark .dj-lede { color: var(--dj-text-d); }
 .dj-center { text-align: center; }
 .dj-center .dj-lede { margin-left: auto; margin-right: auto; }
@@ -191,7 +200,7 @@ select.dj-input { padding-right: 44px; background: #fff url("data:image/svg+xml,
   .dj-btn--sm { font-size: 12px; min-height: 28px; padding: 4px 11px; }
   .dj-services { grid-template-columns: 1fr; gap: 36px; }
   .dj-stats { grid-template-columns: 1fr; gap: 32px; }
-  .dj-h1, .dj-h2, .dj-tile__title { overflow-wrap: break-word; hyphens: auto; }
+  .dj-h1, .dj-h2, .dj-tile__title { overflow-wrap: break-word; hyphens: manual; }
 }
 @media (prefers-reduced-motion: reduce) {
   .dj-reveal { opacity: 1; transform: none; transition: none; }
@@ -201,3 +210,103 @@ select.dj-input { padding-right: 44px; background: #fff url("data:image/svg+xml,
   .dj-more { padding-block: 11px; margin-block: -11px; }
 }
 @media (max-width: 734px) { :root { --ico: 32px; --ico-gap: 14px; } }
+
+/* v-clamp-mobile (plugins/clamp-mobile.js): длинный лид на мобильном — N строк + «Подробнее» */
+@media (max-width: 734px) {
+  .cm-clamp { position: relative; cursor: pointer; }
+  .cm-clamp:not(.cm-open) { display: -webkit-box !important; -webkit-box-orient: vertical; -webkit-line-clamp: var(--cm-lines, 4); line-clamp: var(--cm-lines, 4); overflow: hidden; }
+  .cm-clamp:not(.cm-open)::after {
+    content: 'Подробнее'; position: absolute; right: 0; bottom: 0; padding-left: 2.6em;
+    font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: var(--cm-link, #0066cc);
+    background: linear-gradient(90deg, transparent, var(--cm-bg, #fff) 2.2em);
+  }
+  .cm-clamp.cm-open::after { content: 'Свернуть'; display: block; margin-top: 4px; font-size: 15px; font-weight: 500; color: var(--cm-link, #0066cc); }
+}
+
+/* Шкала: значения токенов по ширине + привязка самописных заголовков разделов/героев к токенам */
+@media (max-width: 1068px) {
+  :root { --t-hero: 48px; --t-hero-lh: 1.08; --t-sec: 40px; --t-sec-lh: 1.1; }
+}
+@media (max-width: 734px) {
+  :root {
+    --t-hero: 32px; --t-hero-lh: 1.125; --t-hero-ls: 0.004em;
+    --t-sec: 28px; --t-sec-lh: 1.14; --t-sec-ls: 0.007em;
+    --t-eyebrow: 17px; --t-eyebrow-lh: 1.24;
+    --t-intro: 17px; --t-intro-lh: 1.35;
+    --t-card: 19px; --t-card-lh: 1.21;
+  }
+  /* интро героев переносится естественно, без принудительных <br> */
+  .hr-lede br, .dph-lede br, .ax-lede br, .dj-lede br, .ehb-lede br, .cr-hero-lede br, .ct-lede br, .os-lede br { display: none; }
+}
+.dj-h2, h2.ax-h2, .ct-title:not(h1), .eqp-sec-title, .hl-title, .af-h, .al-h, .ap-h, .ac-h, .ap-hands__h {
+  font-size: var(--t-sec) !important; line-height: var(--t-sec-lh) !important; letter-spacing: var(--t-sec-ls) !important;
+}
+.hr-title, .dph-title, h1.ax-h2, h1.ct-title, .ehb-title, .cr-hero-title {
+  font-size: var(--t-hero) !important; line-height: var(--t-hero-lh) !important; letter-spacing: var(--t-hero-ls) !important;
+}
+@media (max-width: 734px) {
+  .hr-title, .dph-title, h1.ax-h2, h1.ct-title, .ehb-title, .cr-hero-title, .os-title { font-size: var(--t-hero) !important; line-height: var(--t-hero-lh) !important; font-weight: 600 !important; letter-spacing: var(--t-hero-ls) !important; }
+}
+
+/* Переносы: только целыми словами, без дефисов (решение владельца 13.11.2026).
+   Заголовки — ровными строками, абзацы — без висящего одного слова. */
+html { hyphens: manual; -webkit-hyphens: manual; }
+h1, h2, h3, .dj-h1, .dj-h2, .ax-h2 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+/* ——— Глубина в духе инженерного чертежа (приёмы из heronaiapp.com, в нашей гамме) ———
+   .dj-bp — лист чертежа: волосяная рамка, метки совмещения «+» по углам и
+   линейка с делениями сверху. Цвет — синий бренда на 18–28 %, без шума. */
+.dj-bp { position: relative; isolation: isolate; }
+.dj-bp::before, .dj-bp::after { content: ''; position: absolute; pointer-events: none; z-index: -1; }
+.dj-bp::before {
+  inset: clamp(10px, 1.6vw, 20px);
+  border: 1px solid rgba(0, 35, 102, 0.12);
+  background:
+    /* линейка: мелкие деления каждые 8px и крупные каждые 64px вдоль верхней и нижней кромки */
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.22) 0 1px, transparent 1px 64px) top / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.14) 0 1px, transparent 1px 8px) top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.22) 0 1px, transparent 1px 64px) bottom / 100% 9px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.14) 0 1px, transparent 1px 8px) bottom / 100% 5px no-repeat;
+}
+.dj-bp::after {
+  /* метки «+» в четырёх углах листа */
+  inset: calc(clamp(10px, 1.6vw, 20px) - 6px);
+  --c: rgba(0, 35, 102, 0.38);
+  background:
+    linear-gradient(var(--c), var(--c)) 0 6px / 13px 1px, linear-gradient(var(--c), var(--c)) 6px 0 / 1px 13px,
+    linear-gradient(var(--c), var(--c)) 100% 6px / 13px 1px, linear-gradient(var(--c), var(--c)) calc(100% - 6px) 0 / 1px 13px,
+    linear-gradient(var(--c), var(--c)) 0 calc(100% - 6px) / 13px 1px, linear-gradient(var(--c), var(--c)) 6px 100% / 1px 13px,
+    linear-gradient(var(--c), var(--c)) 100% calc(100% - 6px) / 13px 1px, linear-gradient(var(--c), var(--c)) calc(100% - 6px) 100% / 1px 13px;
+  background-repeat: no-repeat;
+}
+/* Лёгкая «бумажная» фактура листа — едва заметное зерно даёт слой глубины */
+.dj-bp--grain::before {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.22) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.14) 0 1px, transparent 1px 8px),
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.22) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, rgba(0, 35, 102, 0.14) 0 1px, transparent 1px 8px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0.14 0 0 0 0 0.4 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-position: top, top, bottom, bottom, 0 0;
+  background-size: 100% 9px, 100% 5px, 100% 9px, 100% 5px, 160px 160px;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+}
+@media (max-width: 734px) {
+  .dj-bp::before { inset: 8px; }
+  .dj-bp::after { inset: 2px; }
+}
+
+/* Заголовок раздела «проявляется» при прокрутке: из серого в чернила.
+   Только там, где браузер умеет scroll-driven animations; иначе — как было. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dj-ink { animation: dj-ink linear both; animation-timeline: view(); animation-range: entry 10% cover 38%; }
+    @keyframes dj-ink { from { color: #BDBDC2; } to { color: #1A1A1A; } }
+  }
+}
+
+/* Наклейка USBF на карточке: в углу, поверх кадра, слегка заходит за край */
+.usbf-on-card { position: absolute !important; top: 12px; right: 12px; z-index: 3; pointer-events: none; }
+.pd-usbf { display: inline-flex; margin-right: 6px; }
+.u-wrap { max-width: 1224px; }

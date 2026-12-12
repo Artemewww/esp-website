@@ -8,8 +8,8 @@ export const equipmentList = [
     capacity: 'до 100 м³/ч',
     application: 'Промышленность',
     image: '/images/equipment/flotation.webp',
-    badge: 'ESP · Флотаторы',
-    category: 'Флотаторы',
+    badge: 'ESP · Физико-химическая очистка',
+    category: 'Физико-химическая очистка',
     specs: [
       { label: 'Производительность', value: '5–100 м³/ч' },
       { label: 'Рабочее давление', value: '4–6 атм (0.6 МПа в камере смешения)' },
@@ -31,7 +31,7 @@ export const equipmentList = [
     application: 'КХ / Жилые',
     image: '/images/product_1.png',
     badge: 'КНС',
-    category: 'КНС',
+    category: 'КНС и ливневые',
     specs: [
       { label: 'Модельный ряд', value: 'Кватро-1 — Кватро-5' },
       { label: 'Габариты (Д×Ш)', value: '500×660–2500×2660 мм' },
@@ -53,7 +53,7 @@ export const equipmentList = [
     application: 'АПК / КХ',
     image: '/images/product_2.png',
     badge: 'Реакторы',
-    category: 'Реакторы',
+    category: 'Биологическая очистка от 100 м³/сут',
     specs: [
       { label: 'Производительность', value: 'от 35 до 3000 м³/сутки' },
       { label: 'Технология', value: 'USBF — низконагруженный активный ил' },
@@ -76,7 +76,7 @@ export const equipmentList = [
     application: 'Универсально',
     image: '/images/equipment/microfilter.webp',
     badge: 'Фильтры',
-    category: 'Фильтры',
+    category: 'Доочистка / микрофильтрация',
     specs: [
       { label: 'Производительность', value: 'до 200 м³/ч' },
       { label: 'Размер удерживаемых частиц', value: 'от 0.5 мм' },
@@ -97,7 +97,7 @@ export const equipmentList = [
     application: 'АЗС / Промплощадки',
     image: '/images/product_4.png',
     badge: 'ОРЛ / Ливнёвка',
-    category: 'ОРЛ / Ливнёвка',
+    category: 'КНС и ливневые',
     specs: [
       { label: 'Линейка', value: 'ОРЛ 2-С … ОРЛ 30-С (8 типоразмеров)' },
       { label: 'Пример: ОРЛ 2-С', value: '2 л/с, 3000×1000×2020 мм, 600 кг' },
@@ -127,8 +127,8 @@ export const equipmentList = [
     capacity: '0,4–5,2 м³/сутки (ДС4–ДС25)',
     application: 'Частные дома',
     image: '/images/product_5.png',
-    badge: 'Автономная канализация',
-    category: 'Автономная канализация',
+    badge: 'Локальные очистные',
+    category: 'Локальные очистные типа БЦ в модульном исполнении',
     specs: [
       { label: 'Модельный ряд', value: 'ДС 4, ДС 8, ДС 12, ДС 18, ДС 25' },
       { label: 'Эквивалентных жителей', value: '2–26 чел.' },
@@ -152,7 +152,7 @@ export const equipmentList = [
     application: 'HoReCa / Пищепром',
     image: '/images/product_6.png',
     badge: 'Фильтры',
-    category: 'Фильтры',
+    category: 'Механическая очистка',
     specs: [
       { label: 'Модельный ряд', value: 'ЛТ 2, ЛТ 3, ЛТ 4/4-А, ЛТ 7/7-А, ЛТ 10/10-А' },
       { label: 'Производительность', value: '2–10 л/с' },
@@ -176,7 +176,7 @@ export const equipmentList = [
     application: 'Промышленность',
     image: '/images/equipment/polymer-station.webp',
     badge: 'Реакторы',
-    category: 'Реакторы',
+    category: 'Физико-химическая очистка',
     specs: [
       { label: 'Производительность', value: 'индивидуально по проекту' },
       { label: 'Точность дозирования', value: '±2%' },
@@ -196,7 +196,7 @@ export const equipmentList = [
     application: 'Посёлки, малые объекты',
     image: '/images/product_7.png',
     badge: 'Реакторы',
-    category: 'Реакторы',
+    category: 'Локальные очистные типа БЦ в модульном исполнении',
     specs: [
       { label: 'Модельный ряд', value: 'ВС 35 — ВС 500' },
       { label: 'Эквивалентных жителей', value: '35–500 чел.' },
@@ -217,7 +217,7 @@ export const equipmentList = [
     application: 'Учёт и контроль сточных вод',
     image: '/images/product_6.png',
     badge: 'Автоматизация',
-    category: 'Автоматизация',
+    category: 'Учёт сточных вод',
     specs: [
       { label: 'Серия', value: 'MQU 99-S, MQU 99-C' },
       { label: 'Измеряемые параметры', value: 'уровень, мгновенный расход, общий сток' },
@@ -237,7 +237,7 @@ export const equipmentList = [
     application: 'Обезвоживание осадка',
     image: '/images/equipment/belt-filter-press.webp',
     badge: 'Реакторы',
-    category: 'Реакторы',
+    category: 'Обработка осадка',
     specs: [
       { label: 'Принцип работы', value: 'двухленточное прессование с флокулянтами' },
       { label: 'Влажность осадка на выходе', value: '70 – 80%' },
@@ -259,7 +259,7 @@ export const equipmentList = [
     application: 'Универсально',
     image: '/images/product_1.png',
     badge: 'Универсально',
-    category: 'Универсально',
+    category: 'Механическая очистка',
     specs: [
       { label: 'Форма', value: 'круглая / прямоугольная' },
       { label: 'Материал', value: 'полипропилен' },
@@ -273,14 +273,15 @@ export const equipmentList = [
     id: 13,
     slug: 'aeration-systems',
     name: 'Аэрация сточных вод: системы, установки, оборудование',
-    desc: 'Воздухораспределительные гребёнки, воздуходувки, трубопроводы и аэрационные элементы.',
-    longDesc: 'Всё необходимое для станций аэрации хозяйственно-бытовых и промышленных сточных вод: воздухораспределительные гребёнки, воздуходувки, распределительные трубопроводы, кислородные датчики и другие аэрационные элементы.',
+    desc: 'Трубчатые аэрационные элементы собственного производства ESP, воздухораспределительные гребёнки, воздуходувки и трубопроводы.',
+    longDesc: 'Трубчатые мелкопузырчатые аэрационные элементы ESP изготавливаем на собственном производстве: они равномерно насыщают иловую смесь кислородом по всей площади аэротенка. Всё необходимое для станций аэрации хозяйственно-бытовых и промышленных сточных вод: воздухораспределительные гребёнки, воздуходувки, распределительные трубопроводы, кислородные датчики и другие аэрационные элементы.',
     capacity: 'индивидуально по проекту',
     application: 'Биологическая очистка',
     image: '/images/product_2.png',
-    badge: 'Реакторы',
-    category: 'Реакторы',
+    badge: 'Воздухоснабжение',
+    category: 'Воздухоснабжение / система аэрации',
     specs: [
+      { label: 'Аэрационные элементы', value: 'трубчатые, собственного производства ESP' },
       { label: 'Состав', value: 'гребёнки, трубопроводы, датчики' },
       { label: 'Тип аэраторов', value: 'мелкопузырчатые / среднепузырчатые' },
       { label: 'Управление', value: 'по кислородным датчикам' },
@@ -298,7 +299,7 @@ export const equipmentList = [
     application: 'Аэрация / транспорт воздуха',
     image: '/images/product_3.png',
     badge: 'Автоматизация',
-    category: 'Автоматизация',
+    category: 'Воздухоснабжение / система аэрации',
     specs: [
       { label: 'Производитель', value: 'KUBÍČEK VHS (Чехия), поставки с 1998 года' },
       { label: 'Тип', value: 'роторные воздуходувки, два трёхлопастных ротора' },
@@ -319,7 +320,7 @@ export const equipmentList = [
     application: 'КНС, дренаж, промышленность',
     image: '/images/product_4.png',
     badge: 'КНС',
-    category: 'КНС',
+    category: 'КНС и ливневые',
     specs: [
       { label: 'Производитель', value: 'Zenit (Италия)' },
       { label: 'Серии', value: 'DRENO, DRAGA, GRINDER, MACS, VULCO, BLUE' },
@@ -338,7 +339,7 @@ export const equipmentList = [
     application: 'Универсально',
     image: '/images/product_5.png',
     badge: 'Реакторы',
-    category: 'Реакторы',
+    category: 'Локальные очистные типа БЦ в модульном исполнении',
     specs: [
       { label: 'Назначение', value: 'коммунальные и промышленные сточные воды' },
       { label: 'Диапазон мощностей', value: 'от частного дома до промобъекта' },
@@ -357,7 +358,7 @@ export const equipmentList = [
     application: 'Доочистка ливневых вод',
     image: '/images/product_6.png',
     badge: 'ОРЛ / Ливнёвка',
-    category: 'ОРЛ / Ливнёвка',
+    category: 'Доочистка / микрофильтрация',
     specs: [
       { label: 'Тип', value: 'гидрофобный волокнистый сорбент' },
       { label: 'Сорбция лёгких нефтепродуктов', value: '8.1 г на 1 г Фиброила' },
@@ -424,7 +425,9 @@ const overrideDefaults = equipmentList.map(e => ({ slug: e.slug, name: e.name, p
 
 export const useEquipment = () => {
   const overrides = useEditableList('equipment', overrideDefaults)
-  const equipment = computed(() => applyOverrides(overrides.value))
+  // Бытовые станции для дома сняты с каталога по правке заказчика (08.12): страница остаётся для старых ссылок
+  const HIDDEN = ['miniklar-mikroklar']
+  const equipment = computed(() => applyOverrides(overrides.value).filter(e => !HIDDEN.includes(e.slug)))
   const getBySlug = (slug) => equipment.value.find(e => e.slug === slug) || equipmentList.find(e => e.slug === slug)
   return { equipment, equipmentList, getBySlug }
 }

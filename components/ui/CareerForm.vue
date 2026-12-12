@@ -153,7 +153,7 @@
                   <span>
                     Я подтверждаю, что указал(а) сведения полностью и достоверно, и даю согласие
                     на обработку персональных данных в целях рассмотрения моей кандидатуры.
-                    <a href="#privacy">Условия обработки</a>
+                    <a href="/privacy">Условия обработки</a>
                   </span>
                 </label>
                 <span v-if="errors.consent" class="dj-error cf-error--block">{{ errors.consent }}</span>

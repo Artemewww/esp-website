@@ -59,7 +59,9 @@
               <div class="tw-step-desc" :aria-hidden="active !== i">
                 <div class="tw-step-desc-in">
                   <p class="tw-step-text">{{ stage.text }}</p>
-                  <p class="tw-step-meta">{{ stage.meta.join(' · ') }}</p>
+                  <ul class="tw-step-meta tw-meta" aria-label="Ключевое">
+                    <li v-for="tag in stage.meta" :key="tag" class="tw-meta-item">{{ tag }}</li>
+                  </ul>
                 </div>
               </div>
             </li>
@@ -687,13 +689,16 @@ onUnmounted(() => {
   padding: 0;
 }
 .tw-meta-item {
-  padding: 0.34rem 0.7rem;
-  border: 1px solid var(--line);
+  /* Правка 08.12: как на старой главной — кнопки с обводкой, без заливки, крупнее */
+  padding: 0.5rem 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: var(--r-pill);
-  font-size: 0.75rem;
-  letter-spacing: -0.01em;
-  color: rgba(237, 237, 237, 0.72);
-  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.86rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: transparent;
 }
 
 .tw-rail {
@@ -910,13 +915,12 @@ onUnmounted(() => {
     color: rgba(237, 237, 237, 0.66);
     text-wrap: pretty;
   }
+  /* Правка 08.12: теги этапа — кнопки с обводкой (как на старой главной), не строка через точку */
   .tw-step-meta {
-    margin: calc(-1 * clamp(0.15rem, 0.6svh, 0.45rem)) 0 clamp(0.35rem, 1.2svh, 0.8rem);
-    font-size: 0.75rem;
-    line-height: 1.33;
-    letter-spacing: 0;
-    color: rgba(237, 237, 237, 0.6);
+    margin: calc(-1 * clamp(0.15rem, 0.6svh, 0.45rem)) 0 clamp(0.45rem, 1.4svh, 0.9rem);
+    gap: 0.4rem;
   }
+  .tw-step-meta .tw-meta-item { padding: 0.42rem 0.95rem; font-size: 0.78rem; line-height: 1.2; }
 }
 /* Невысокий ноутбук: лид и строку тегов убираем, чтобы степпер влез целиком */
 @media (min-width: 1025px) and (max-height: 760px) {
@@ -1068,7 +1072,8 @@ onUnmounted(() => {
 /* Сцена на всю ширину экрана (десктоп): земля заполняет кадр, текст поверх слева */
 @media (min-width: 1025px) {
   .tw-stage { position: absolute; inset: 0; z-index: 0; display: block; overflow: hidden; pointer-events: none; }
-  .tw-stage .tw-scene { position: absolute; top: 50%; left: auto; right: 1vw; width: min(70vw, calc((100svh - 60px) * 1227 / 975)); margin: 0; transform: translateY(-50%); pointer-events: auto; }
+  /* Кадр вплотную к правому краю; ширина не больше, чем остаётся справа от колонки текста */
+  .tw-stage .tw-scene { position: absolute; top: 50%; left: auto; right: 0; width: min(calc(100vw - clamp(1.5rem, 4.5vw, 7rem) - clamp(17.5rem, 30vw, 38rem) - 1.5rem), 68vw, calc((100svh - 60px) * 1227 / 975)); margin: 0; transform: translateY(-50%); pointer-events: auto; }
   .tw-stage .tw-shot { object-position: center; }
   .tw-layout > :not(.tw-stage) { position: relative; z-index: 2; }
   .tw-stage::after { content: ''; position: absolute; inset: 0 auto 0 0; width: min(46vw, 760px); z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(26,26,26,0.92) 0%, rgba(26,26,26,0.7) 55%, rgba(26,26,26,0) 100%); }
@@ -1150,8 +1155,9 @@ onUnmounted(() => {
   .tw-meta-item {
     flex: 0 0 auto;
     white-space: nowrap;
-    font-size: 0.75rem;
-    padding: 0.28rem 0.55rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    padding: 0.4rem 0.72rem;
   }
   .tw-hotspot-card.is-right,
   .tw-hotspot-card.is-left {

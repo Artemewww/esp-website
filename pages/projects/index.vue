@@ -92,6 +92,7 @@
             :to="`/projects/${p.slug}`"
             class="pj-card"
           >
+            <UsbfSticker v-if="isUsbfProject(p.slug)" kind="main" :tilt="7" :size="0.56" class="usbf-on-card" />
             <span class="pj-card__media">
               <video v-if="p.video && !reduceMotion" v-lazy-video :data-src="p.video" :poster="p.poster || p.gallery?.[0]" muted loop playsinline preload="none" disablepictureinpicture />
               <img
@@ -275,6 +276,7 @@
 </template>
 
 <script setup>
+import { isUsbfProject } from '~/composables/useUsbf'
 import { srcset } from '~/composables/useSrcset'
 import { slidesFromProjects } from '~/composables/useObjectSlides'
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
@@ -452,7 +454,7 @@ onBeforeUnmount(() => cardIo && cardIo.disconnect())
 .pj { background: #fff; }
 .pj-scroll { scroll-margin-top: 108px; }
 .pj-anchor { display: block; position: relative; top: -108px; visibility: hidden; }
-.pj-head { padding: clamp(64px, 8vw, 120px) 0 clamp(28px, 3vw, 40px); text-align: center; }
+.pj-head { padding: clamp(48px, 8vw, 120px) 0 clamp(28px, 3vw, 40px); text-align: center; }
 .pj-head .ax-lede { margin-left: auto; margin-right: auto; }
 
 /* Цифры */
@@ -583,7 +585,7 @@ onBeforeUnmount(() => cardIo && cardIo.disconnect())
   .pj-chips--ov::-webkit-scrollbar, .pj-ovp__legend::-webkit-scrollbar { display: none; }
   .pj-viewbar { flex-wrap: wrap; }
   .pj-view button { padding: 6px 11px; }
-  .ax-h2 { overflow-wrap: break-word; hyphens: auto; }
+  .ax-h2 { overflow-wrap: break-word; hyphens: manual; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pj-card__media img, .pj-card__media video { transition: none; }

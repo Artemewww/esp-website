@@ -8,8 +8,27 @@
       <div class="sl-hero__img"><img :src="sol.banner || sol.cover" :alt="sol.title" fetchpriority="high" /></div>
       <div class="sl-hero__copy">
         <p class="sl-hero__lede">{{ sol.lede }}</p>
+        <p v-if="sol.agro" class="sl-hero__agro">{{ agroNote }}</p>
         <a v-if="items.length" href="#objects" class="sl-hero__link" @click.prevent="jump('#objects')">Реализованные объекты ›</a>
       </div>
+    </section>
+
+    <!-- Технология USBF: 6 стадий очистки (правка 08.12) -->
+    <section id="tech" class="ax-sec sl-anchor" aria-labelledby="sl-tech-h">
+      <div class="ax-wrap ax-head dj-reveal">
+        <h2 id="sl-tech-h" class="ax-h2">Технология USBF: 6 стадий очистки</h2>
+        <div class="ax-actions"><NuxtLink to="/technologies" class="ax-link">О технологии</NuxtLink></div>
+      </div>
+      <AppleWhy :items="techCards" />
+    </section>
+
+    <!-- Оборудование сразу под технологией (правка 08.12): ряд карточек, изделие выходит за верх карточки -->
+    <section v-if="eq.length" id="equipment" class="sl-eq sl-anchor" aria-labelledby="sl-eq-h">
+      <div class="ax-wrap ax-head dj-reveal">
+        <h2 id="sl-eq-h" class="ax-h2">Оборудование</h2>
+        <div class="ax-actions"><NuxtLink to="/equipment" class="ax-link">Весь каталог</NuxtLink></div>
+      </div>
+      <EquipNovRow class="sl-eq__row" :items="eq" bare />
     </section>
 
     <!-- Реализованные объекты: галерея «Главное» с паузой и стрелками -->
@@ -20,11 +39,11 @@
     </div>
 
     <!-- Цифры отрасли: бенто -->
-    <section v-if="facts.length" class="sl-facts" aria-label="Цифры">
+    <section v-if="facts.length && !sol.hideStats" class="sl-facts" aria-label="Цифры">
       <div class="sl-ft-grid">
         <NuxtLink to="/projects" class="sl-ft sl-ft--map">
           <HomeBentoDotMap class="sl-ft__map" />
-          <b class="sl-ft__num">{{ items.length }}</b>
+          <b class="sl-ft__num">{{ objCount }}</b>
           <span class="sl-ft__label">Реализованные объекты</span>
         </NuxtLink>
         <a v-if="eq.length" href="#equipment" class="sl-ft sl-ft--eq">
@@ -35,24 +54,6 @@
       </div>
     </section>
 
-    <!-- Оборудование: «Рассмотрите ближе» -->
-    <!-- Оборудование: ряд карточек DJI Store — изделие выходит за верх карточки -->
-    <section v-if="eq.length" id="equipment" class="sl-eq sl-anchor" aria-labelledby="sl-eq-h">
-      <div class="ax-wrap ax-head dj-reveal">
-        <h2 id="sl-eq-h" class="ax-h2">Оборудование</h2>
-        <div class="ax-actions"><NuxtLink to="/equipment" class="ax-link">Весь каталог</NuxtLink></div>
-      </div>
-      <EquipNovRow class="sl-eq__row" :items="eq" bare />
-    </section>
-
-    <!-- Технологии: карусель карточек -->
-    <section id="tech" class="ax-sec sl-anchor" aria-labelledby="sl-tech-h">
-      <div class="ax-wrap ax-head dj-reveal">
-        <h2 id="sl-tech-h" class="ax-h2">Технологии</h2>
-        <div class="ax-actions"><NuxtLink to="/technologies" class="ax-link">Все технологии</NuxtLink></div>
-      </div>
-      <AppleWhy :items="techCards" />
-    </section>
 
     <!-- Связаться -->
     <div id="contact" class="sl-anchor">
@@ -79,7 +80,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { solutions, solutionProjects, solutionEquipment, technologies, contacts } from '~/composables/useSiteNav'
+import { solutions, solutionProjects, solutionObjectCount, solutionEquipment, technologies, usbfStages, contacts, agroNote } from '~/composables/useSiteNav'
 import { technologiesList } from '~/composables/useTechnologies'
 import { useReveal } from '~/composables/useReveal'
 
@@ -93,6 +94,7 @@ const root = ref(null)
 useReveal(root)
 
 const items = solutionProjects(sol)
+const objCount = solutionObjectCount(sol)
 const eq = solutionEquipment(sol)
 const others = solutions.filter((s) => s.slug !== sol.slug)
 const tech = technologies.map((t) => ({
@@ -101,9 +103,9 @@ const tech = technologies.map((t) => ({
 }))
 
 const subLinks = computed(() => [
-  items.length && { href: '#objects', label: 'Объекты' },
-  eq.length && { href: '#equipment', label: 'Оборудование' },
   { href: '#tech', label: 'Технологии' },
+  eq.length && { href: '#equipment', label: 'Оборудование' },
+  items.length && { href: '#objects', label: 'Объекты' },
 ].filter(Boolean))
 
 // ===== Раскладка по блокам страницы продукта apple.com =====
@@ -117,11 +119,11 @@ const objectSlides = items.map((p) => ({
   to: `/projects/${p.slug}`
 }))
 const facts = [
-  items.length && { size: 'md', value: String(items.length), label: 'Реализованные объекты', tone: 'ink' },
+  { size: 'md', value: String(objCount), label: 'Реализованные объекты', tone: 'ink' },
   eq.length && { size: 'md', value: String(eq.length), label: 'Оборудование' }
 ].filter(Boolean)
 // Картинки карточек — сцены с нашим оборудованием: барабанное сито, прямоугольные аэротенки, флотатор, УФ
-const techCards = tech.map((t) => ({ title: t.title, text: t.desc, to: t.to, cover: `/images/technologies/cards/${t.to.split('/').pop()}.webp` }))
+const techCards = usbfStages.map((t) => ({ title: `${t.n}. ${t.title}`, text: t.text, to: t.to, cover: t.cover }))
 const otherColumns = others.map((o) => ({ title: o.title, text: o.short, image: o.cover, to: `/solutions/${o.slug}`, cta: 'Подробнее' }))
 
 const jump = (href) => {
@@ -131,7 +133,7 @@ const jump = (href) => {
 
 const ogOrigin = useRuntimeConfig().public.ogOrigin
 useHead({
-  title: `${sol.title} | Решения для бизнеса ESP`,
+  title: `${sol.title} | Отраслевые решения ESP`,
   meta: [
     { name: 'description', content: sol.lede },
     { property: 'og:title', content: `${sol.title} | ESP` },
@@ -143,7 +145,7 @@ useHead({
 
 useSchemaOrg([
   defineBreadcrumb([
-    { name: 'Решения для бизнеса', item: '/solutions' },
+    { name: 'Отраслевые решения', item: '/solutions' },
     { name: sol.title }
   ])
 ])
@@ -158,16 +160,19 @@ useSchemaOrg([
 .sl-hero__copy { display: flex; flex-direction: column; align-items: center; gap: 18px; width: min(860px, calc(100% - 48px)); margin: clamp(36px, 4.5vw, 64px) auto 0; text-align: center; }
 .sl-hero__eyebrow { margin: 0; font-size: clamp(17px, 1.4vw, 21px); font-weight: 600; color: #002366; }
 .sl-hero__title { margin: 8px 0 0; font-size: clamp(40px, 5.4vw, 80px); line-height: 1.03; font-weight: 700; letter-spacing: -0.025em; color: #1A1A1A; text-wrap: balance; }
-.sl-hero__lede { margin: 0; font-size: clamp(21px, 2vw, 28px); line-height: 1.32; font-weight: 600; letter-spacing: -0.01em; color: #1A1A1A; text-wrap: balance; }
+.sl-hero__lede { margin: 0; font-size: var(--t-intro); line-height: var(--t-intro-lh); font-weight: 600; letter-spacing: -0.01em; color: #1A1A1A; text-wrap: balance; }
 .sl-hero__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 22px; }
 .sl-hero__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; border-radius: var(--r-pill); font-size: 17px; color: #fff; background: #002366; transition: background-color 0.25s ease; }
 .sl-hero__btn:hover { background: #002366; }
+.sl-hero__agro { margin: -4px 0 0; max-width: 720px; font-size: 17px; line-height: 1.5; color: #6e6e73; text-wrap: pretty; }
 .sl-hero__link { font-size: 17px; color: #002366; }
 .sl-hero__link:hover { text-decoration: underline; }
 @media (max-width: 834px) { .sl-hero__copy { grid-template-columns: 1fr; } .sl-hero__img { height: 62vw; min-height: 260px; } }
 @media (prefers-reduced-motion: reduce) { .sl-hero__img img { animation: none; } }
-.sl-eq { padding-top: clamp(64px, 8vw, 120px); background: #EDEDED; }
+.sl-eq { padding-top: clamp(48px, 8vw, 120px); background: #EDEDED; }
 .sl-eq { padding-bottom: clamp(40px, 5vw, 64px); }
+/* Объекты идут сразу за серым блоком оборудования — белый фон, чтобы секции не сливались */
+#objects :deep(.hl--light) { background: #fff; }
 .sl { background: #fff; }
 .sl-anchor { scroll-margin-top: 108px; }
 .sl :deep(.dsn-title) { min-width: 0; }
@@ -194,6 +199,6 @@ useSchemaOrg([
 }
 @media (max-width: 734px) {
   .sl :deep(.sb-title) { min-width: 0; }
-  .ax-h2 { overflow-wrap: break-word; hyphens: auto; }
+  .ax-h2 { overflow-wrap: break-word; hyphens: manual; }
 }
 </style>

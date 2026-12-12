@@ -10,19 +10,7 @@
           <p class="nw-sub">Запуски очистных сооружений, отраслевые семинары и&nbsp;материалы инженеров</p>
         </header>
         <div class="nw-head">
-          <h2 class="nw-head__title">{{ year === ALL ? 'Последние новости' : year }}</h2>
-          <div class="nw-chips" role="tablist" aria-label="Годы">
-            <button
-              v-for="y in years"
-              :key="y"
-              type="button"
-              role="tab"
-              class="nw-chip"
-              :class="{ 'is-on': year === y }"
-              :aria-selected="year === y"
-              @click="year = y"
-            >{{ y }}</button>
-          </div>
+          <h2 class="nw-head__title">Последние новости</h2>
         </div>
 
         <!-- Главная новость: плитка-герой -->
@@ -109,11 +97,7 @@ const sorted = computed(() =>
   [...(news.value || [])].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
 )
 
-// Фильтр по годам — только годы, которые есть в ленте
-const ALL = 'Все новости'
-const year = ref(ALL)
-const years = computed(() => [ALL, ...new Set(sorted.value.map(n => String(n.date || '').slice(0, 4)).filter(Boolean))])
-const visible = computed(() => year.value === ALL ? sorted.value : sorted.value.filter(n => String(n.date || '').startsWith(year.value)))
+const visible = sorted
 const lead = computed(() => visible.value[0])
 const rest = computed(() => visible.value.slice(1))
 
@@ -223,7 +207,7 @@ useHead(() => ({
   .nw-item--3up { grid-column: span 3; }
   .nw-tile--hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   .nw-tile--hero .nw-tile__desc { padding: 28px 24px; }
-  .nw-tile--hero .nw-tile__title { font-size: 26px; line-height: 1.15; overflow-wrap: break-word; hyphens: auto; }
+  .nw-tile--hero .nw-tile__title { font-size: 26px; line-height: 1.15; overflow-wrap: break-word; hyphens: manual; }
 }
 @media (max-width: 734px) {
   .nw-feed { padding: 40px 0 64px; }

@@ -12,7 +12,7 @@
         <figcaption class="cr-hero-copy">
           <span class="cr-hero-eyebrow">Работа в ESP</span>
           <h1 class="cr-hero-title">Работа в&nbsp;ЭкоСервисПроект</h1>
-          <p class="cr-hero-lede">Мы ищем инженеров, специалистов и рабочих для проектирования, производства и&nbsp;пусконаладки очистных сооружений.</p>
+          <p class="cr-hero-lede">Мы приглашаем инженеров, специалистов по&nbsp;проектированию, рабочих для&nbsp;производства и&nbsp;пусконаладки очистных сооружений.</p>
           <span class="cr-hero-act">
             <a href="#vacancies" class="dj-btn dj-btn--white dj-btn--lg">Смотреть вакансии</a>
             <a href="#forms" class="dj-more dj-more--light">Заполнить анкету</a>
@@ -55,7 +55,7 @@
       overlay="/images/career/river-emerald-water.webp"
       alt="Изумрудные изгибы лесной реки с высоты"
       title="Каждый объект&nbsp;—<br>это чистые реки<br>и&nbsp;озёра Беларуси."
-      text="От&nbsp;проекта до&nbsp;пусконаладки: вы видите, как ваша работа становится действующей станцией."
+      text="От&nbsp;проекта до&nbsp;пусконаладки: вы видите, как Ваша работа становится действующей станцией."
     />
 
     <!-- Фирменный фильм: показать компанию быстрее, чем описать -->
@@ -80,8 +80,8 @@
       <CareerManifesto
         variant="warm"
         eyebrow="Что мы даём"
-        title="Здесь есть всё, чтобы работать спокойно."
-        text="Всё, что ниже,&nbsp;— условия, которые компания фиксирует при&nbsp;трудоустройстве."
+        title="Работа, которая движет вперёд."
+        text="Живой проект, сильная команда и&nbsp;понятные условия: всё, что ниже,&nbsp;— фиксируется при&nbsp;трудоустройстве."
       />
       <CareerBenefitsBento :items="benefits" />
     </section>
@@ -168,27 +168,9 @@
       </div>
     </section>
 
-    <!-- ПЕРСОНАЛЬНЫЕ ДАННЫЕ -->
-    <section id="privacy" class="dj-sec dj-sec--soft cr-anchor">
-      <div class="cr-narrow">
-        <h2 class="dj-h2 dj-reveal">Обработка персональных данных</h2>
-        <div class="cr-acc dj-reveal">
-          <article v-for="d in privacyDocs" :key="d.id" class="cr-item">
-            <button type="button" class="cr-q" :aria-expanded="openedDoc === d.id" @click="toggleDoc(d.id)">
-              <b>{{ d.title }}</b>
-              <span class="cr-plus" :class="{ 'is-open': openedDoc === d.id }" aria-hidden="true"></span>
-            </button>
-            <div v-show="openedDoc === d.id" class="cr-a">
-              <p class="cr-text">{{ d.text }}</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <!-- Финальный призыв -->
     <AppleCta
-      title="Присоединяйтесь к команде ESP"
+      title="Присоединяйтесь к нам в ESP"
       lede="Подходящей вакансии может не быть сейчас, но анкета остаётся у нас: мы вернёмся к ней, когда появится позиция."
     >
       <a href="#forms" class="ax-btn">Заполнить анкету</a>
@@ -208,7 +190,7 @@ useReveal(root)
 
 // Общие контакты компании: личные имена, фото и номера сотрудников
 // на сайте не публикуем.
-const HR_EMAIL = 'info@ecoservisproekt.com'
+const HR_EMAIL = 'ecoservisproekt@mail.ru'
 const HR_PHONE = '+375 (17) 238-11-41'
 const HR_PHONE_RAW = '+375172381141'
 
@@ -231,7 +213,7 @@ const benefits = [
   {
     num: '01',
     kind: 'hero',
-    title: 'Оформление и деньги',
+    title: 'Оформление трудоустройства',
     items: [
       'Официальное трудоустройство по ТК РБ',
       'Заработная плата два раза в месяц',
@@ -256,7 +238,8 @@ const benefits = [
     items: [
       'График 5/2 с 8:30 до 17:00',
       'Собственное производство в Заславле',
-      'По отдельным позициям возможна частичная занятость'
+      'Частичная занятость по отдельным позициям',
+      'Проектная работа: под конкретный проект или задачу'
     ]
   },
   {
@@ -274,9 +257,9 @@ const benefits = [
 
 const hiringSteps = [
   { img: '/images/team/work/esp-work-17.jpg', alt: 'Сотрудник ESP за компьютером', title: 'Отклик', desc: 'Вы откликаетесь на вакансию письмом или присылаете заполненную анкету на почту отдела кадров.' },
-  { img: '/images/team/work/esp-work-37.jpg', alt: 'Отдел ESP изучает документы', title: 'Рассмотрение', desc: 'Отдел кадров изучает анкету и при совпадении по опыту связывается с вами.' },
   { img: '/images/team/real/board.webp', alt: 'Разговор с руководителем направления', title: 'Собеседование', desc: 'Разговор с руководителем направления: задачи, условия, ожидания по зарплате.' },
-  { img: '/images/team/real/site.webp', alt: 'Сотрудник ESP на площадке', title: 'Выход на работу', desc: 'Официальное оформление по ТК РБ и знакомство с командой на площадке.' }
+  { img: '/images/team/real/site.webp', alt: 'Сотрудник ESP на площадке', title: 'Выход на работу', desc: 'Официальное оформление по ТК РБ и знакомство с командой на площадке.' },
+  { img: '/images/team/real/planning.webp', alt: 'Команда ESP за круглым столом вместе с новым сотрудником', title: 'Адаптация', desc: 'Мы не просто ставим на рабочее место, а адаптируем, вовлекаем и помогаем найти своё место в команде ESP.' }
 ]
 
 const life = [
@@ -311,17 +294,6 @@ const faq = [
 
 const openedFaq = ref(null)
 const toggleFaq = (q) => { openedFaq.value = openedFaq.value === q ? null : q }
-
-// Тексты юридических разделов заказчиком пока не переданы — структура
-// готова к их подстановке.
-const privacyDocs = [
-  { id: 'policy', title: 'Политика в отношении обработки персональных данных', text: 'Текст политики готовится отделом кадров и будет размещён здесь.' },
-  { id: 'rights', title: 'Права субъекта персональных данных', text: 'Перечень прав соискателя готовится отделом кадров и будет размещён здесь.' },
-  { id: 'consent', title: 'Последствия дачи и отзыва согласия', text: 'Разъяснение последствий готовится отделом кадров и будет размещено здесь.' }
-]
-
-const openedDoc = ref(null)
-const toggleDoc = (id) => { openedDoc.value = openedDoc.value === id ? null : id }
 
 useHead({
   title: 'Работа в ESP | Вакансии и анкеты ЭкоСервисПроект',
@@ -383,9 +355,9 @@ useHead({
 .cr-hero-fig img { display: block; width: 100%; height: clamp(520px, min(78vh, 46vw), 860px); object-fit: cover; object-position: 70% 6%; }
 .cr-hero-fig::after { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(0, 20, 50, 0) 45%, rgba(0, 20, 50, 0.5) 72%, rgba(0, 20, 50, 0.85) 100%), linear-gradient(90deg, rgba(0, 20, 50, 0.5) 0%, rgba(0, 20, 50, 0) 55%); }
 .cr-hero-copy { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: grid; justify-items: start; gap: 12px; padding: clamp(24px, 4vw, 64px); color: #fff; }
-.cr-hero-eyebrow { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; opacity: 0.9; }
+.cr-hero-eyebrow { font-size: var(--t-eyebrow); line-height: var(--t-eyebrow-lh); font-weight: 600; letter-spacing: -0.02em; opacity: 0.9; }
 .cr-hero-title { font-size: clamp(40px, 6vw, 88px); line-height: 1.02; font-weight: 700; letter-spacing: -0.03em; max-width: 14ch; color: #fff; }
-.cr-hero-lede { max-width: 36em; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.4; letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.9); }
+.cr-hero-lede { max-width: 36em; font-size: var(--t-intro); line-height: var(--t-intro-lh); letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.9); }
 .cr-hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 8px; }
 
 
@@ -404,7 +376,7 @@ useHead({
   .cr-hero { padding: 8px 8px 0; }
   .cr-hero-fig { border-radius: var(--r-md); }
   .cr-hero-fig img { height: 620px; }
-  .cr-hero-title { font-size: 34px; overflow-wrap: anywhere; }
+  .cr-hero-title { overflow-wrap: anywhere; }
   .cr-hero-act .dj-btn { width: 100%; }
   .cr-photos { padding: 0 16px; gap: 12px; grid-template-columns: minmax(0, 1fr); }
   .cr-photo { border-radius: var(--r-md); }

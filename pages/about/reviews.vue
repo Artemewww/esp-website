@@ -4,7 +4,7 @@
     <DjPageHero
       eyebrow="Заказчики"
       title="Отзывы клиентов"
-      :lede="`${objectsCount} объектов по всей Беларуси и более 600 организаций-заказчиков — от муниципальных водоканалов и промышленных предприятий до монастырей и санаториев. Письмо открывается в полном размере по нажатию.`"
+      lede="Благодарственные письма заказчиков — от муниципальных водоканалов и промышленных предприятий до монастырей и санаториев."
     />
 
     <div class="dj-wrap"><AboutTrustTabs /></div>
@@ -13,7 +13,6 @@
       <div class="dj-wrap">
         <div class="rv-sum">
           <h2 class="rv-h">Благодарственные письма</h2>
-          <span class="rv-num">{{ letters.length }} писем</span>
         </div>
         <div class="rv-grid">
           <button v-for="(r, i) in letters" :key="r.id" type="button" class="rv-doc" @click="active = r">
@@ -28,14 +27,10 @@
       <div class="dj-wrap">
         <div class="rv-sum">
           <h2 class="rv-h">С нами работают</h2>
-          <span class="rv-num">часть заказчиков</span>
         </div>
         <div class="rv-logos">
           <span v-for="(l, i) in logos" :key="i" class="rv-logo"><img :src="l.src" :alt="l.name" :width="l.w" :height="l.h" loading="lazy" /></span>
         </div>
-        <ul class="rv-orgs">
-          <li v-for="(org, i) in clientOrganizationsList" :key="i">{{ org }}</li>
-        </ul>
       </div>
     </section>
 
@@ -74,7 +69,6 @@
 
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { clientOrganizationsList } from '~/composables/useReviews'
 import { reviewLetters, clientLogos, objectsCount } from '~/composables/useTrust'
 
 const letters = reviewLetters
@@ -138,5 +132,5 @@ useHead({
 .rv-form .ap-btn:hover { background: #001A4D; }
 .rv-form .ap-btn:disabled { opacity: 0.6; cursor: default; }
 /* Форма отзыва — последняя секция перед финальным блоком: больше воздуха снизу */
-.rv-sec:last-of-type { padding-bottom: clamp(80px, 10vw, 140px); }
+.rv-sec:last-of-type { padding-bottom: clamp(52px, 10vw, 140px); }
 </style>

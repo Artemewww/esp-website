@@ -11,21 +11,13 @@
     "quality": "",
     "isKey": true,
     "desc": "Биологическая очистка хозяйственно-бытовых и производственных сточных вод города с выпуском в реку Днепр. Год постройки — 2026.",
-    "video": "/videos/objects/rechitsa-v2.mp4",
-    "poster": "/videos/objects/rechitsa-v2.jpg",
+    "video": "/videos/objects/rechitsa.mp4",
+    "poster": "/videos/objects/rechitsa.jpg",
     "gallery": [
-      "/images/projects/rechitsa/a-01.webp",
-      "/images/projects/rechitsa/a-02.webp",
-      "/images/projects/rechitsa/a-03.webp",
-      "/images/projects/rechitsa/a-04.webp",
-      "/images/projects/rechitsa/a-05.webp",
-      "/images/projects/rechitsa/a-06.webp",
-      "/images/projects/rechitsa/a-07.webp",
-      "/images/projects/rechitsa/a-08.webp",
-      "/images/projects/rechitsa/a-09.webp",
-      "/images/projects/rechitsa/a-10.webp",
-      "/images/projects/rechitsa/a-11.webp",
-      "/images/projects/rechitsa/a-12.webp"
+      "/images/projects/rechitsa/build/gotovo-01.webp",
+      "/images/projects/rechitsa/build/gotovo-02.webp",
+      "/images/projects/rechitsa/build/gotovo-03.webp",
+      "/images/projects/rechitsa/build/gotovo-04.webp"
     ],
     "badge": "Гомельская область | 18 000 м³/сут",
     "tags": [
@@ -68,8 +60,8 @@
       "Биоочистка",
       "Городские сточные воды"
     ],
-    "film": "/videos/films/fanipol.mp4",
-    "filmPoster": "/videos/films/fanipol.jpg",
+    "film": "/videos/films/fanipol.mp4?v=2",
+    "filmPoster": "/videos/films/fanipol.jpg?v=2",
     "sliderVideo": "/videos/slider/fanipol.mp4",
     "sliderPoster": "/videos/slider/fanipol.jpg"
   },
@@ -88,18 +80,11 @@
     "video": "/videos/objects/krichev-v2.mp4",
     "poster": "/videos/objects/krichev-v2.jpg",
     "gallery": [
-      "/images/projects/krichev/a-01.webp",
-      "/images/projects/krichev/a-02.webp",
-      "/images/projects/krichev/a-03.webp",
-      "/images/projects/krichev/a-04.webp",
-      "/images/projects/krichev/a-05.webp",
-      "/images/projects/krichev/a-06.webp",
-      "/images/projects/krichev/a-07.webp",
-      "/images/projects/krichev/a-08.webp",
-      "/images/projects/krichev/a-09.webp",
-      "/images/projects/krichev/a-10.webp",
-      "/images/projects/krichev/a-11.webp",
-      "/images/projects/krichev/a-12.webp"
+      "/images/projects/krichev/foto/f-01.webp",
+      "/images/projects/krichev/foto/f-02.webp",
+      "/images/projects/krichev/foto/f-03.webp",
+      "/images/projects/krichev/foto/f-04.webp",
+      "/images/projects/krichev/foto/f-05.webp"
     ],
     "badge": "Могилевская область | 4 250 м³/сут",
     "tags": [
@@ -307,7 +292,11 @@
     "video": "",
     "poster": "/images/hero/godylevo.jpg",
     "gallery": [
-      "/images/projects/godylevo/g-01.webp"
+      "/images/projects/godylevo/g-01.webp",
+      "/images/projects/godylevo/g-02.webp",
+      "/images/projects/godylevo/g-03.webp",
+      "/images/projects/godylevo/g-04.webp",
+      "/images/projects/godylevo/g-05.webp"
     ],
     "badge": "Могилевская область, Быховский район | 150 м³/сут",
     "tags": [
@@ -329,10 +318,6 @@
     "video": "",
     "poster": "/images/hero/snov.jpg",
     "gallery": [
-      "/images/projects/agrokombinat-snov/a-01.webp",
-      "/images/projects/agrokombinat-snov/a-02.webp",
-      "/images/projects/agrokombinat-snov/a-03.webp",
-      "/images/projects/agrokombinat-snov/a-04.webp",
       "/images/projects/agrokombinat-snov/g-01.webp",
       "/images/projects/agrokombinat-snov/g-02.webp"
     ],

@@ -2,7 +2,7 @@
   <div id="top" ref="root" class="so">
     <!-- Первый экран: четыре отрасли раскрывающимися панелями на всю высоту окна; название страницы — в полосе, которая выезжает при прокрутке -->
     <section id="fields" class="so-hero so-anchor" aria-labelledby="so-h">
-      <h1 id="so-h" class="so-sr">Решения для бизнеса</h1>
+      <h1 id="so-h" class="so-sr">Отраслевые решения</h1>
       <div class="so-hero__panels">
         <NuxtLink
           v-for="(s, i) in solutions"
@@ -30,10 +30,12 @@
           <span class="so-pn__go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8" /></svg></span>
         </NuxtLink>
       </div>
+      <!-- Мобильная версия: компактные карточки отраслей, как на главной -->
+      <DjFieldCards class="so-cards" />
     </section>
 
     <AppleSubBar
-      title="Решения для бизнеса"
+      title="Отраслевые решения"
       :links="[{ href: '#fields', label: 'Отрасли' }, { href: '#steps', label: 'Под ключ' }]"
       :cta="{ to: '/contacts#contact-form', label: 'Обсудить проект' }"
     />
@@ -62,7 +64,7 @@
 <script setup>
 import { ref } from 'vue'
 const heroOpen = ref(0)
-import { solutions, solutionProjects, solutionEquipment, contacts } from '~/composables/useSiteNav'
+import { solutions, solutionProjects, solutionObjectCount, solutionEquipment, contacts } from '~/composables/useSiteNav'
 import { turnkeyStagesList } from '~/composables/useTurnkeyProcess'
 import { useReveal } from '~/composables/useReveal'
 
@@ -70,12 +72,12 @@ const root = ref(null)
 useReveal(root)
 
 const counts = Object.fromEntries(solutions.map((s) => [s.slug, {
-  projects: solutionProjects(s).length,
+  projects: solutionObjectCount(s),
   equipment: solutionEquipment(s).length
 }]))
 
 const STEP_IMG = {
-  'lidar-scanning': '/images/services/steps/lidar-scan-color.webp',
+  'lidar-scanning': '/images/digital-twin/layer-lidar-b.webp',
   '3d-bim-design': '/images/digital-twin/layer-bim-white.webp',
   'own-production': '/images/about/press-brake-team.webp',
   'training-support': '/images/services/steps/service.webp'
@@ -93,10 +95,10 @@ function plural (n, f) {
 const ogOrigin = useRuntimeConfig().public.ogOrigin
 const desc = solutions.map((s) => `${s.title}: ${s.short.toLowerCase()}`).join('. ') + '.'
 useHead({
-  title: 'Решения для бизнеса | ESP',
+  title: 'Отраслевые решения | ESP',
   meta: [
     { name: 'description', content: desc },
-    { property: 'og:title', content: 'Решения для бизнеса | ESP' },
+    { property: 'og:title', content: 'Отраслевые решения | ESP' },
     { property: 'og:description', content: desc },
     { property: 'og:image', content: `${ogOrigin}/images/og-esp.png` }
   ],
@@ -108,7 +110,7 @@ useHead({
 <style scoped>
 .so { background: #fff; }
 .so-anchor { scroll-margin-top: 108px; }
-/* Первый экран «Решения для бизнеса» */
+/* Первый экран «Отраслевые решения» */
 .so-hero { padding: 12px 0; background: #fff; font-family: var(--dj-font); }
 .so-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .so-hero__copy { width: min(1200px, calc(100% - 48px)); margin: 0 auto; }
@@ -142,6 +144,13 @@ useHead({
   .so-pn__more { max-height: none; opacity: 1; gap: 16px; }
   .so-pn__cta { display: none; }
 }
+.so-cards { display: none; }
+@media (max-width: 734px) {
+  .so-hero { padding: 20px 0 8px; }
+  .so .so-sr { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: 0 16px 16px; font-size: 34px; line-height: 1.12; font-weight: 700; letter-spacing: -0.02em; color: #1A1A1A; }
+  .so-hero__panels { display: none !important; }
+  .so-cards { display: grid; gap: 12px; padding: 0 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .so-pn, .so-pn img, .so-pn__more { transition: none; }
 }
@@ -149,7 +158,7 @@ useHead({
 <style scoped>
 .so { background: #fff; }
 .so-anchor { scroll-margin-top: 108px; }
-/* Первый экран «Решения для бизнеса» */
+/* Первый экран «Отраслевые решения» */
 .so-hero { padding: 12px 0; background: #fff; font-family: var(--dj-font); }
 .so-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 900px) {

@@ -11,6 +11,7 @@
       :dark="!!(project.video || heroImage)"
       sky
     >
+      <NuxtLink v-if="isUsbfProject(project.slug)" to="/technologies/biological-treatment#usbf" class="pd-usbf" aria-label="Технология USBF — простым языком"><UsbfSticker kind="main" :tilt="-5" :size="0.56" /></NuxtLink>
       <NuxtLink to="/contacts#contact-form" class="ax-btn">Обсудить похожий проект</NuxtLink>
       <a v-if="project.film" href="#film" class="ax-link">Смотреть фильм</a>
     </AppleHero>
@@ -113,6 +114,9 @@
       <AppleHighlights title="Фото объекта" tone="white" :items="galleryItems" />
     </div>
 
+    <!-- Сначала готовый объект (Фото объекта), затем — как строили -->
+    <ProjectsBuildStory v-if="build" :data="build" />
+
     <!-- Технологический стек и оборудование -->
     <section v-if="project.techStack && project.techStack.length" id="stack" class="pd-anchor ax-sec ax-dark">
       <div class="ax-wrap ax-head dj-reveal">
@@ -192,6 +196,7 @@
 </template>
 
 <script setup>
+import { isUsbfProject } from '~/composables/useUsbf'
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useProjects, nicheInfo, capacityNum } from '~/composables/useProjects'
 import { equipmentList } from '~/composables/useEquipment'
@@ -223,6 +228,8 @@ const sw = (s) => String(s || '')
   .replace(/стоках/g, 'сточных водах')
   .replace(/стоки/g, 'сточные воды')
 
+import buildStories from '~~/content/defaults/build-stories.json'
+const build = computed(() => buildStories[project.value?.slug] || null)
 const heroImage = computed(() => project.value?.poster || project.value?.gallery?.[0] || '')
 
 // Регион без дубля производительности (в badge она через «|»)
@@ -318,6 +325,7 @@ const subLinks = computed(() => {
     p.film && { href: '#film', label: 'Фильм' },
     { href: '#charts', label: 'Показатели' },
     p.gallery?.length && { href: '#gallery', label: 'Фото' },
+    build.value && { href: '#build', label: 'Стройка' },
     p.techStack?.length && { href: '#stack', label: 'Оборудование' },
     params.value.length && { href: '#params', label: 'Параметры' }
   ].filter(Boolean)
@@ -432,8 +440,8 @@ useSchemaOrg([
 .pd-crumbs { padding-top: 18px; margin-bottom: clamp(40px, 6vw, 80px); font-size: 12px; }
 
 /* Описание: крупное заявление, слова «загораются» при прокрутке */
-.pd-overview { padding-bottom: clamp(80px, 11vw, 160px); }
-.pd-lede { margin: 0; font-size: clamp(25px, 3.4vw, 48px); line-height: 1.12; font-weight: 600; letter-spacing: -0.003em; color: #1A1A1A; text-wrap: pretty; overflow-wrap: break-word; hyphens: auto; }
+.pd-overview { padding-bottom: clamp(52px, 11vw, 160px); }
+.pd-lede { margin: 0; font-size: clamp(25px, 3.4vw, 48px); line-height: 1.12; font-weight: 600; letter-spacing: -0.003em; color: #1A1A1A; text-wrap: pretty; overflow-wrap: break-word; hyphens: manual; }
 .pd-lede span { color: #D6D6D6; transition: color 0.35s ease; }
 .pd-lede span.is-lit { color: #1A1A1A; }
 .pd-bento { margin-top: clamp(56px, 7vw, 96px) !important; }
@@ -507,7 +515,7 @@ a.pd-scale__k:hover { color: #002366; }
   .pd-ring figcaption { font-size: 14px; }
   .pd :deep(.sb-title) { min-width: 0; }
   .pd-param { grid-template-columns: 1fr; gap: 6px; }
-  .ax-h2 { overflow-wrap: break-word; hyphens: auto; }
+  .ax-h2 { overflow-wrap: break-word; hyphens: manual; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pd-lede span { transition: none; }

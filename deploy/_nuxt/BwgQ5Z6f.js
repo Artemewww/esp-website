@@ -1,0 +1,1 @@
+import{e as a,c as o,X as s,o as r}from"#entry";const p={__name:"agrokompleksy",async setup(c){let e,t;return[e,t]=a(()=>s("/solutions/ptitsefabriki",{replace:!0})),await e,t(),(n,_)=>(r(),o("div"))}};export{p as default};

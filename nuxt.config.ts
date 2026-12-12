@@ -68,6 +68,13 @@ export default defineNuxtConfig({
     disallow: INDEXABLE ? ['/login', '/search', '/admin', '/raskadrovka', '/api'] : ['/'],
   },
 
+  // Режим правок для встреч: страницы-шаблоны пререндерим (данные — после входа),
+  // в разработке /api/review уходит на локальный PHP (hosting/dev-review.sh).
+  nitro: {
+    prerender: { routes: ['/review', '/review/presentation', '/review/letter'] },
+    devProxy: { '/api/review': { target: 'http://127.0.0.1:3191/api/review', changeOrigin: true } }
+  },
+
   // Ролики и постеры слайдера неизменяемы (новая версия = новое имя файла),
   // поэтому отдаём их с годовым кэшем: повторный визит не тратит трафик.
   routeRules: {

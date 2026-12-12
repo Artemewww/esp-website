@@ -4,7 +4,7 @@
        медиа (полноэкранный ролик, сплит «кадр + текст», плитки деталей) →
        характеристики → объекты → смежное оборудование → таблица сравнения → CTA.
        Блоки без данных у конкретной позиции не показываются. -->
-  <div v-if="product" ref="root" class="eqp-page">
+  <div v-if="product" ref="root" class="eqp-page" :class="{ 'eqp-page--light': isLight }">
     <EquipHeroBanner :product="product" :slides="heroSlides" :tagline="heroTagline" @more="jump('#overview')" />
 
     <div class="eqp-subnav">
@@ -73,6 +73,7 @@
             </ul>
           </div>
         </div>
+        <h3 v-if="isLight && looseList.length" class="eqp-h3 eqp-center dj-reveal">Материалы и исполнение</h3>
         <ul v-if="looseList.length" class="eqp-list eqp-list--loose dj-reveal">
           <li v-for="it in looseList" :key="it.label || it">
             <template v-if="it.label"><b>{{ it.label }}.</b> {{ it.value }}</template>
@@ -103,14 +104,16 @@
     </section>
 
     <!-- Применение: полноэкранный ролик и сетка объектов 3×N -->
+    <UsbfExplainer v-if="product.slug === 'bs-bio-station'" />
+
     <section id="application" class="eqp-ch eqp-appl">
       <div class="dj-wrap eqp-center dj-reveal">
         <h2 class="eqp-sec-title">{{ related.length ? 'На объектах' : 'Применение' }}</h2>
         <p v-if="product.application" class="eqp-lede">Применение: {{ product.application }}<template v-if="product.category"> · {{ product.category }}</template></p>
       </div>
-      <figure v-if="films[1]" class="eqp-bleed dj-reveal">
-        <EquipInViewVideo :src="films[1].video" :poster="films[1].poster" :label="films[1].name" />
-        <figcaption class="dj-wrap"><b>{{ films[1].own ? 'На объекте' : 'Объект ESP' }}.</b> {{ films[1].name }}<template v-if="films[1].meta"> · {{ films[1].meta }}</template></figcaption>
+      <figure v-if="films[0]" class="eqp-bleed dj-reveal">
+        <EquipInViewVideo :src="films[0].video" :poster="films[0].poster" :label="films[0].name" />
+        <figcaption class="dj-wrap"><b>{{ films[0].own ? 'На объекте' : 'Объект ESP' }}.</b> {{ films[0].name }}<template v-if="films[0].meta"> · {{ films[0].meta }}</template></figcaption>
       </figure>
       <div class="dj-wrap">
         <div v-if="related.length" class="eqp-where">
@@ -127,7 +130,7 @@
     </section>
 
     <!-- Смежное оборудование: крупная плитка и ряд карточек, как «аксессуары» -->
-    <section v-if="accessories.length" class="eqp-sec eqp-acc">
+    <section v-if="accessories.length && !isLight" class="eqp-sec eqp-acc">
       <div class="dj-wrap">
         <h2 class="eqp-sec-title eqp-center dj-reveal">Смежное оборудование</h2>
         <EquipNovRow class="eqp-acc-row" :items="accessories" layout="grid" bare />
@@ -138,7 +141,7 @@
     </section>
 
     <!-- Сравнение: таблица из трёх позиций -->
-    <section v-if="compare.length > 1" class="eqp-sec eqp-cmp">
+    <section v-if="compare.length > 1 && !isLight" class="eqp-sec eqp-cmp">
       <div class="dj-wrap">
         <h2 class="eqp-sec-title eqp-center dj-reveal">Сравните оборудование</h2>
         <div class="eqp-cmp-scroll dj-reveal">
@@ -190,6 +193,8 @@ const root = ref(null)
 useReveal(root)
 
 const product = computed(() => getBySlug(route.params.slug))
+// Микрофильтры: светлая страница (#f0f2f5, тёмный текст), без смежного оборудования и сравнения
+const isLight = computed(() => product.value?.slug === 'microfilters-sand-traps')
 const photo = computed(() => product.value?.photo || product.value?.image)
 const render = computed(() => renderOf(product.value))
 // Первая фраза описания уже стоит в шапке — ниже её не повторяем
@@ -301,19 +306,7 @@ const tiles = computed(() => {
   return pool.slice(0, Math.min(2, caps.length)).map((t, i) => ({ ...t, alt: p.name, caption: caps[i] }))
 })
 
-// ——— Ролики с объектов: сначала объекты с этим оборудованием, затем
-// объекты ESP той же отрасли (подпись честно говорит «Объект ESP») ———
-const APP_OBJECTS = {
-  'Промышленность': ['postavy-dairy', 'vitkonprodukt'],
-  'HoReCa / Пищепром': ['vitkonprodukt', 'postavy-dairy'],
-  'АПК / КХ': ['vitebsk-broiler', 'rechitsa'],
-  'Механическая очистка': ['rechitsa', 'fanipol'],
-  'Обезвоживание осадка': ['fanipol', 'rechitsa'],
-  'Обработка осадка': ['fanipol', 'rechitsa'],
-  'КХ / Жилые': ['skidel', 'krasnoe'],
-  'Посёлки, малые объекты': ['krasnoe', 'skidel']
-}
-const DEFAULT_OBJECTS = ['rechitsa', 'mstislavl']
+// ——— Ролики с объектов, где стоит именно это оборудование ———
 // Видео именно этого оборудования (не объекта): slug → { video, poster }.
 // Пока роликов нет — в «Принципе работы» показывается анимированная схема
 const EQUIP_FILMS = {}
@@ -325,11 +318,11 @@ const ownFilm = computed(() => {
 const films = computed(() => {
   const p = product.value
   if (!p) return []
+  // Только объекты, где стоит именно это оборудование: ролик чужого объекта
+  // (например, городские очистные на странице автономной канализации) вводит в заблуждение
   const own = related.value.filter((x) => x.video).map((x) => ({ ...x, own: true }))
-  const slugs = APP_OBJECTS[p.application] || DEFAULT_OBJECTS
-  const more = slugs.map((s) => projects.value.find((x) => x.slug === s && x.video)).filter(Boolean)
   const seen = new Set()
-  return [...own, ...more]
+  return own
     .filter((x) => !seen.has(x.video) && seen.add(x.video))
     .slice(0, 2)
     .map((x) => ({ video: x.video, poster: x.poster || x.video.replace(/\.mp4$/, '.jpg'), name: x.name, meta: [x.name.includes(x.location) ? '' : x.location, x.capacity].filter(Boolean).join(' · '), own: !!x.own }))
@@ -351,13 +344,14 @@ const splits = computed(() => {
     { src: cutOf(p), fit: 'cut' }
   ].filter(ok)
   if (p.advantages?.length && imgs[0]) out.push({ key: 'adv', title: 'Преимущества', list: p.advantages, media: { ...imgs.shift(), alt: p.name } })
-  if (mats.length && imgs[0]) out.push({ key: 'mat', title: 'Материалы и исполнение', list: mats, media: { ...imgs.shift(), alt: p.name } })
+  if (mats.length && imgs[0] && p.slug !== 'microfilters-sand-traps') out.push({ key: 'mat', title: 'Материалы и исполнение', list: mats, media: { ...imgs.shift(), alt: p.name } })
   return out
 })
 const VIEWS = [['front', 'Вид спереди'], ['side', 'Вид сбоку'], ['top', 'Вид сверху']]
 const details = computed(() => {
   const p = product.value
-  if (!p) return []
+  // Светлая страница микрофильтров: тёмные студийные рендеры под текстом убраны (правка 08.12)
+  if (!p || isLight.value) return []
   const out = VIEWS.map(([v, caption]) => ({ src: shot(p.slug, v), caption, alt: `${p.name}. ${caption}` })).filter(ok)
   return out.length >= 2 ? out : []
 })
@@ -447,8 +441,12 @@ useSchemaOrg([
 /* Макет DJI Mavic 4 Pro: чёрная страница, центрированные заголовки разделов,
    полноэкранные медиа, сплиты, сетки 2/3 колонки; шкала Apple/SF */
 .eqp-page { --ink: #EDEDED; --mute: #8A8A8A; --line: #333333; --tile: #1A1A1A; background: #000; color: var(--ink); font-family: var(--dj-font); letter-spacing: -0.022em; overflow-x: clip; }
+.eqp-page--light { --ink: #14171c; --mute: #5b6470; --line: #d5d9df; --tile: #e4e8ee; background: #f0f2f5; }
+.eqp-page--light .eqp-ico, .eqp-page--light .eqp-keys-grid b, .eqp-page--light .eqp-tile figcaption, .eqp-page--light .eqp-more { color: var(--ink); }
+.eqp-page--light .eqp-list li::before { background: #002366; }
+.eqp-page--light .eqp-btn:focus-visible, .eqp-page--light .eqp-more:focus-visible { outline-color: #002366; }
 .eqp-center { text-align: center; }
-.eqp-sec { padding: clamp(80px, 10vw, 140px) 0; }
+.eqp-sec { padding: clamp(52px, 10vw, 140px) 0; }
 .eqp-eyebrow { display: block; margin-bottom: 12px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.19; font-weight: 600; letter-spacing: 0.011em; color: var(--mute); }
 .eqp-sec-title { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); text-wrap: balance; overflow-wrap: break-word; }
 .eqp-h1 { font-size: clamp(40px, 5.6vw, 80px); line-height: 1.05; font-weight: 600; letter-spacing: -0.015em; }
@@ -470,7 +468,7 @@ useSchemaOrg([
 .eqp-subnav :deep(.dsn-links) { flex-shrink: 0; }
 
 /* Обзор: ключевые параметры и плитки */
-.eqp-keys { padding: clamp(80px, 10vw, 140px) 0 clamp(64px, 8vw, 112px); }
+.eqp-keys { padding: clamp(52px, 10vw, 140px) 0 clamp(48px, 8vw, 112px); }
 .eqp-keys-lead { max-width: 900px; margin: 0 auto; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.19; font-weight: 600; letter-spacing: 0.004em; color: var(--ink); text-wrap: balance; }
 .eqp-keys-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(24px, 3vw, 48px); margin: clamp(48px, 6vw, 80px) 0 0; padding: clamp(40px, 5vw, 64px) 0 0; list-style: none; border-top: 1px solid var(--line); text-align: center; }
 .eqp-keys-grid.n-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -490,9 +488,9 @@ useSchemaOrg([
 .eqp-tile.is-cut img { padding: 0 8% 6%; object-fit: contain; }
 
 /* Главы */
-.eqp-ch { padding: clamp(80px, 10vw, 140px) 0 0; }
+.eqp-ch { padding: clamp(52px, 10vw, 140px) 0 0; }
 .eqp-ch-text { max-width: 820px; margin-top: 28px; }
-.eqp-ch-text p { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.47; letter-spacing: 0.011em; color: var(--mute); }
+.eqp-ch-text p { font-size: var(--t-body); line-height: var(--t-body-lh); letter-spacing: 0.011em; color: var(--mute); }
 .eqp-ch-text p + p { margin-top: 1em; }
 .eqp-bleed { margin: clamp(48px, 6vw, 80px) 0 0; }
 .eqp-bleed video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 92vh; object-fit: cover; background: #1A1A1A; }
@@ -525,7 +523,7 @@ useSchemaOrg([
 .eqp-sku { margin-top: 24px; font-size: 12px; color: var(--mute); }
 
 /* Объекты 3×N */
-.eqp-appl { padding-bottom: clamp(80px, 10vw, 140px); }
+.eqp-appl { padding-bottom: clamp(52px, 10vw, 140px); }
 .eqp-where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: clamp(40px, 5vw, 64px); }
 .eqp-where-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .eqp-where-img { aspect-ratio: 16 / 10; margin-bottom: 10px; overflow: hidden; border-radius: var(--r-md); background: var(--tile); }
@@ -559,14 +557,17 @@ useSchemaOrg([
   .eqp-where { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 734px) {
-  .eqp-keys-grid, .eqp-keys-grid.n-2 { grid-template-columns: 1fr; gap: 28px; }
+  .eqp-keys-grid, .eqp-keys-grid.n-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .eqp-keys-grid b { font-size: 24px; }
+  .eqp-keys-grid span { font-size: 13px; }
+  .eqp-keys-grid .eqp-ico { width: 28px; height: 28px; }
   .eqp-tiles, .eqp-split, .eqp-specs, .eqp-where, .eqp-list--loose { grid-template-columns: 1fr; }
   .eqp-tiles.n-1 .eqp-tile img { aspect-ratio: 16 / 10; }
   .eqp-split.is-flip .eqp-split-media { order: 0; }
   .eqp-details, .eqp-details.n-2 { grid-template-columns: 1fr 1fr; gap: 12px; }
   .eqp-bleed video { aspect-ratio: 4 / 5; }
   .eqp-cmp-table thead th, .eqp-cmp-table td { padding-left: 6px; padding-right: 6px; }
-  .eqp-cmp-table thead b, .eqp-cmp-table td { font-size: 13px; overflow-wrap: normal; hyphens: auto; -webkit-hyphens: auto; }
+  .eqp-cmp-table thead b, .eqp-cmp-table td { font-size: 13px; overflow-wrap: normal; hyphens: manual; -webkit-hyphens: manual; }
   .eqp-cmp-table .eqp-more { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {

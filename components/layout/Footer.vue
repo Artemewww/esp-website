@@ -68,8 +68,8 @@
             <h4 class="font-semibold text-white text-sm mb-3 uppercase tracking-wider">Поддержка</h4>
             <ul class="space-y-2 text-sm">
               <li><NuxtLink to="/contacts" class="text-white/60 hover:text-white transition-colors">Контакты</NuxtLink></li>
-              <li><a href="tel:+375172152276" class="text-white/60 hover:text-white transition-colors">+375 (17) 215-22-76</a></li>
-              <li><a href="mailto:info@ecoservisproekt.com" class="text-white/60 hover:text-white transition-colors">info@ecoservisproekt.com</a></li>
+              <li><a href="tel:+375172381141" class="text-white/60 hover:text-white transition-colors">+375 (17) 238-11-41</a></li>
+              <li><a href="mailto:ecoservisproekt@mail.ru" class="text-white/60 hover:text-white transition-colors">ecoservisproekt@mail.ru</a></li>
             </ul>
           </div>
 

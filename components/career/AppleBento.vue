@@ -6,7 +6,7 @@
     <article class="ab-card ab-hero dj-reveal">
       <header class="ab-head">
         <span class="ab-eyebrow">Работа в ESP</span>
-        <h2 class="ab-title ab-title--xl">Проектируем, производим и&nbsp;запускаем очистные&nbsp;— одной командой.</h2>
+        <h2 class="ab-title ab-title--xl">Проектируем, производим и&nbsp;запускаем очистные&nbsp;— каждый день.</h2>
       </header>
       <div class="ab-trio">
         <figure v-for="p in trio" :key="p.src" class="ab-shot">
@@ -35,7 +35,7 @@
         <img :srcset="srcset('/images/career/apple/team.webp')" sizes="(max-width: 734px) 100vw, 50vw" src="/images/career/apple/team.webp" alt="Сотрудники ESP общаются в светлом цехе" loading="lazy" decoding="async" />
         <div class="ab-photo-copy">
           <h3 class="ab-title">Растём вместе с&nbsp;компанией.</h3>
-          <p class="ab-line">Мы создаём условия для профессионального роста сотрудников.</p>
+          <p class="ab-line">Помогаем сотрудникам профессионально расти.</p>
           <a href="#benefits" class="ab-pill">Подробнее</a>
         </div>
       </article>
@@ -76,7 +76,7 @@ const avatars = [
 ]
 
 const dark = [
-  { title: 'Где мы работаем', line: 'Офис в&nbsp;Минске, производство в&nbsp;Заславле, объекты по&nbsp;всей Беларуси.', cta: 'Контакты', href: '/contacts', img: '/images/career/apple/where.webp', alt: 'Офисное здание вечером' },
+  { title: 'Где мы работаем', line: 'Офисы в&nbsp;Минске, производство в&nbsp;Заславле, объекты по&nbsp;всей Беларуси.', cta: 'Контакты', href: '/contacts', img: '/images/career/apple/where.webp', alt: 'Офисное здание вечером' },
   { title: 'Команды и отделы', line: 'Проектирование, производство, монтаж и&nbsp;пусконаладка, офисные службы.', cta: 'Вакансии', href: '#vacancies', img: '/images/career/apple/teams.webp', alt: 'Двое сотрудников ESP обсуждают проект за столом' },
   { title: 'Производство', line: 'Собственный цех в&nbsp;Заславле: металлообработка, сварка, лазерная резка.', cta: 'Жизнь команды', href: '#life', img: '/images/career/apple/production.webp', alt: 'Сотрудник ESP собирает оборудование в цехе' },
   { title: 'Студентам и практикантам', line: 'Практика и&nbsp;распределение — по&nbsp;отдельной анкете практиканта.', cta: 'Заполнить анкету', href: '#forms', img: '/images/career/apple/students.webp', alt: 'Практиканты с наставником ESP на объекте' }
@@ -87,8 +87,8 @@ const dark = [
 .ab { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .ab-card { position: relative; overflow: hidden; border-radius: var(--r-lg); isolation: isolate; }
 .ab-eyebrow { display: block; margin-bottom: 10px; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; color: var(--dj-blue, #0a3a8c); }
-.ab-title { font-size: clamp(26px, 2.6vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--dj-ink); text-wrap: balance; }
-.ab-title--xl { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; max-width: 18ch; margin: 0 auto; }
+.ab-title { font-size: clamp(var(--t-card), 2.6vw, 40px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--dj-ink); text-wrap: balance; }
+.ab-title--xl { font-size: var(--t-sec); line-height: var(--t-sec-lh); letter-spacing: -0.03em; max-width: 18ch; margin: 0 auto; }
 .ab-line { margin-top: 12px; font-size: clamp(17px, 1.4vw, 19px); line-height: 1.4; letter-spacing: -0.02em; color: #5E5E5E; text-wrap: pretty; }
 
 /* Кнопки-капсулы как у Apple: белая на тёмном/фото, обводка на светлом */
@@ -140,8 +140,7 @@ const dark = [
 @media (max-width: 767px) {
   .ab { padding: 0 16px; gap: 12px; }
   .ab-card, .ab-dark { border-radius: var(--r-md); }
-  .ab-title--xl { font-size: 30px; }
-  .ab-title { font-size: 26px; }
+  .ab-title:not(.ab-title--xl) { font-size: 24px; }
   .ab-trio { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; justify-self: stretch; width: auto; margin: 0 -20px; padding: 0 20px; }
   .ab-trio::-webkit-scrollbar { display: none; }
   .ab-shot { scroll-snap-align: center; }

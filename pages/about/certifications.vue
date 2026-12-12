@@ -4,7 +4,7 @@
     <DjPageHero
       eyebrow="Документы и допуски"
       title="Сертификаты и аттестаты"
-      lede="ESP имеет разрешительные документы на проектирование, производство и монтаж. Документ открывается в полном размере по нажатию."
+      lede="ESP имеет разрешительные документы на проектирование, производство и монтаж."
     />
 
     <div class="dj-wrap ct-tabs"><AboutTrustTabs /></div>
@@ -24,7 +24,7 @@
               <h2 class="ct-h">{{ cat.title }}</h2>
               <p class="ct-desc">{{ cat.desc }}</p>
             </div>
-            <span class="ct-num">{{ cat.items.length }} документов</span>
+            <span class="ct-num">{{ docsLabel(cat.items.length) }}</span>
           </summary>
           <div class="ct-grid">
             <button
@@ -60,6 +60,12 @@
 </template>
 
 <script setup>
+// «3 документа», «6 документов»: склонение по числу
+const docsLabel = (n) => {
+  const m10 = n % 10, m100 = n % 100
+  const w = m10 === 1 && m100 !== 11 ? 'документ' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'документа' : 'документов'
+  return `${n} ${w}`
+}
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { useReveal } from '~/composables/useReveal'
 import { certificationCategories } from '~/composables/useCertifications'
@@ -87,7 +93,7 @@ useHead({
 .ct-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .ct-badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--r-pill); background: #EDEDED; font-size: 14px; letter-spacing: -0.016em; color: var(--dj-ink); }
 .ct-badge :deep(.ct-check) { width: 16px; height: 16px; flex-shrink: 0; color: var(--dj-blue); }
-.ct-sec { padding: clamp(40px, 6vw, 72px) 0 clamp(64px, 8vw, 104px); }
+.ct-sec { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 8vw, 104px); }
 .ct-list { display: grid; gap: clamp(48px, 6vw, 72px); }
 .ct-sum { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #D6D6D6; cursor: pointer; list-style: none; }
 .ct-sum::-webkit-details-marker { display: none; }

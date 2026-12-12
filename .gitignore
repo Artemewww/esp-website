@@ -18,3 +18,4 @@ npm-debug.log*
 public/uploads/
 .data/
 .env*
+hosting/api/_review
